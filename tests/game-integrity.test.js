@@ -1,0 +1,33 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const game = fs.readFileSync('www/game.js', 'utf8');
+const html = fs.readFileSync('www/index.html', 'utf8');
+
+test('mobile game exposes every core action without external runtime assets', () => {
+  for (const id of ['pad', 'interact', 'attack', 'dodge', 'skill', 'potionBtn', 'menuBtn']) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+  assert.doesNotMatch(html, /https?:\/\//);
+});
+
+test('game loop, collision, enemy AI, persistence and story progression are present', () => {
+  for (const marker of [
+    'function frame(t)', 'function canMove(', 'function enemyUpdate(',
+    'function save(', 'function load(', 'function respawn(',
+    "case'echo'", "case'ending'", 'function useEcho(', 'function dodge('
+  ]) assert.ok(game.includes(marker), 'missing gameplay system: ' + marker);
+  assert.doesNotThrow(() => new vm.Script(game));
+});
+
+test('world progression remains five regions with three echo gates and final boss', () => {
+  for (const name of ['Dawn Village', 'Whispering Woods', 'Crystal Caverns', 'Forgotten Kingdom', 'Astral Sanctuary']) {
+    assert.ok(game.includes(name), 'missing region ' + name);
+  }
+  for (const flag of ['rowan', 'life', 'dreams', 'memory', 'boss', 'ending']) {
+    assert.ok(game.includes(flag), 'missing story flag ' + flag);
+  }
+  assert.match(game, /hp:950,maxHp:950/);
+});
