@@ -72,3 +72,10 @@ test('pixel map story routes are carved open and village river is blocked', () =
   assert.match(game, /x>=50&&x<=53&&y>=6&&y<=27/);
   assert.match(game, /y>=33&&y<=35&&x>3&&x<60/);
 });
+
+test('hybrid combat includes turn-based spirit trials sharing player resources', () => {
+  for (const marker of ['function beginSpiritTrial(', 'function renderSpiritTrial(', 'function spiritTrialAction(', "data-trial=\"strike\"", "data-trial=\"technique\"", "data-trial=\"bond\"", 'game.inventory.ether--', 'game.flags[id]=true']) {
+    assert.ok(game.includes(marker), 'missing spirit-trial behavior: ' + marker);
+  }
+  assert.match(game, /else if\(target\.id==='life'\|\|target\.id==='dreams'\|\|target\.id==='memory'\)\{beginSpiritTrial\(target\.id\)\}/);
+});
