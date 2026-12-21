@@ -38,8 +38,9 @@ test('Android launcher manifest is locked to landscape', () => {
 
 test('service worker caches and updates the offline game shell', () => {
   const sw = fs.readFileSync('www/sw.js', 'utf8');
-  assert.match(sw, /asteria-shell-v2/);
+  assert.match(sw, /asteria-shell-v3/);
   assert.match(sw, /skipWaiting/);
   assert.match(sw, /clients\.claim/);
   assert.match(sw, /game\.js/);
+  assert.match(sw, /redesign\.css/);
 });
