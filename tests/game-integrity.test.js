@@ -43,3 +43,9 @@ test('main quest tracker reports guardian defeat progress', () => {
     assert.ok(game.includes(marker), 'missing objective progress: ' + marker);
   }
 });
+
+test('Hollow King has a telegraphed ranged attack that can hit and be dodged', () => {
+  for (const marker of ['rangedCd:2.2', 'hostileShots.push(', 'function updateHostileShots(dt)', 'dist(shot,player)<17', 'shot.life<=0||solidAt(shot.x,shot.y)']) {
+    assert.ok(game.includes(marker), 'missing boss projectile behavior: ' + marker);
+  }
+});
