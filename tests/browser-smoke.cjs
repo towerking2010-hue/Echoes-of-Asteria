@@ -57,6 +57,9 @@ const server = http.createServer((req,res)=>{
     await vaultPage.waitForFunction(()=>document.querySelector('#areaName')?.textContent==='Starfall Vault');
     const savedVault=await vaultPage.evaluate(()=>JSON.parse(localStorage.getItem('asteria-save-v2')||'{}'));
     if(!savedVault.dungeon||savedVault.dungeonReturn?.region!==3)throw new Error('Vault entry/return point was not persisted');
+    await vaultPage.reload({waitUntil:'networkidle'});
+    await vaultPage.getByRole('button',{name:'Continue Journey'}).click();
+    await vaultPage.waitForFunction(()=>document.querySelector('#areaName')?.textContent==='Starfall Vault');
     await vaultPage.locator('#interact').click();
     await vaultPage.locator('#dialogueNext').click();
     await vaultPage.waitForFunction(()=>document.querySelector('#areaName')?.textContent==='Forgotten Kingdom');
