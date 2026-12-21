@@ -32,6 +32,14 @@ const server = http.createServer((req,res)=>{
     if(state.width<=state.height) throw new Error('Smoke-test viewport was not landscape');
     if(state.colors<20 || state.visiblePixels<state.width*state.height*.9) throw new Error('Canvas world did not render meaningful pixels: '+JSON.stringify(state));
     if(!state.hud.includes('Wanderer')) throw new Error('Player HUD did not initialize: '+state.hud);
+    const presentation=await page.evaluate(()=>({
+      canvasRendering:getComputedStyle(document.querySelector('#game')).imageRendering,
+      hudBorder:getComputedStyle(document.querySelector('.hudbox')).borderStyle,
+      titleFont:getComputedStyle(document.querySelector('.title-card h1')).fontFamily
+    }));
+    if(presentation.canvasRendering!=='pixelated' && presentation.canvasRendering!=='crisp-edges') throw new Error('Pixel rendering mode missing: '+JSON.stringify(presentation));
+    fs.mkdirSync('artifacts',{recursive:true});
+    await page.screenshot({path:'artifacts/asteria-redesign-preview.png'});
     if(errors.length) throw new Error('Browser runtime errors: '+errors.join(' | '));
     console.log('BROWSER_SMOKE_OK '+JSON.stringify(state));
   } catch(e) { console.error(e); process.exitCode=1; }
