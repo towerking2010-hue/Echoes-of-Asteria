@@ -28,7 +28,8 @@ Last updated: 2026-12-21
 ## Validation status
 
 - Earlier redesign commits passed the repository test suite, Chromium startup/canvas smoke test, and Android debug packaging.
-- Latest changes are being validated in GitHub Actions. Check the PR checks for the current head commit before treating this snapshot as build-verified.
+- Current head `d9e11ad1ff933274a2ed36735cf567bdffd089d6` passed GitHub Actions run `50751235621` on 2026-12-21: repository tests, Chromium browser runtime smoke, Capacitor Android sync, landscape orientation lock, Android debug APK build, and artifact uploads all succeeded.
+- The run published `echoes-of-asteria-android-debug` (artifact ID `17415314663`) and `asteria-redesign-previews` (artifact ID `17415778596`). These are CI artifacts; the APK is a debug build, not a signed release package.
 - Chromium testing is not physical Android testing. No Galaxy A31 device QA has been completed for this redesign.
 
 ## Still required before calling the game finished
@@ -42,6 +43,7 @@ Last updated: 2026-12-21
 7. Add accessibility options, localization readiness, performance profiling and save migration coverage.
 8. Test on physical Android devices including the Galaxy A31; fix touch, aspect-ratio, lifecycle, offline and performance issues. App-background saving and stuck-input recovery have initial automated coverage, but still need device verification.
 9. Produce and verify the final Android release package. Debug APKs are test builds, not final signed releases.
+10. Complete an end-to-end playthrough from a fresh save through all three Echoes, the Hollow King, and the ending; add automated coverage for save migration, region gates, rewards, and defeat/recovery before release.
 
 ## Release discipline
 
