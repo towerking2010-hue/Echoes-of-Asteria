@@ -360,9 +360,41 @@ function drawPixelActor(x,y,kind,color,label){
 }
 function actor(x,y,color,kind,label){drawPixelActor(x,y,kind,color,label)}
 function drawStarShrine(x,y,awakened){const sx=Math.round(x-cam.x),sy=Math.round(y-cam.y),pulse=.5+Math.sin(worldTime*2.8)*.18;ctx.fillStyle='#17253688';ctx.fillRect(sx-17,sy+9,34,6);ctx.fillStyle=awakened?'#c7a96d':'#596b88';ctx.fillRect(sx-14,sy+1,28,9);ctx.fillStyle=awakened?'#f5d58a':'#9bb9d6';ctx.fillRect(sx-11,sy-3,22,4);ctx.fillStyle=awakened?'#fff0bd':'#b9e9f0';ctx.beginPath();ctx.moveTo(sx,sy-31-pulse*3);ctx.lineTo(sx+8,sy-20);ctx.lineTo(sx,sy-9);ctx.lineTo(sx-8,sy-20);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(sx-1,sy-25,2,8);if(!awakened){ctx.globalAlpha=.45+pulse*.35;ctx.strokeStyle='#d8f4ff';ctx.beginPath();ctx.arc(sx,sy-20,13+pulse*5,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#1c2c40';ctx.strokeText('Star Shrine',sx,sy-40);ctx.fillStyle='#fff0d0';ctx.fillText('Star Shrine',sx,sy-40)}
+function drawAtmosphere(){
+ const kind=region().kind,colors={
+  village:['#f4d58b','#e9a8ad'],forest:['#d9ef9a','#9ce8bd'],cave:['#a8e9f4','#7bb8e8'],ruins:['#e4c5a8','#b99ab9'],astral:['#fff0b5','#b9c8ff']
+ }[kind]||['#fff0c0','#d7e7ff'];
+ ctx.save();
+ // Small, deterministic world-space motes give each region its own living atmosphere.
+ for(let i=0;i<20;i++){
+  const wx=(i*197+43)%(MAP_W*TILE),wy=(i*127+71)%(MAP_H*TILE);
+  const sx=wx-cam.x,sy=wy-cam.y;
+  if(sx<-12||sy<-12||sx>vw+12||sy>vh+12)continue;
+  const phase=worldTime*(kind==='astral'?1.25:kind==='cave'?.62:kind==='ruins'?.38:.9)+i*1.71;
+  const drift=Math.sin(phase*.7+i)*5,alpha=.22+.42*(.5+.5*Math.sin(phase));
+  ctx.globalAlpha=alpha;ctx.fillStyle=colors[i%2];
+  if(kind==='astral'){
+   ctx.fillRect(Math.round(sx+drift)-1,Math.round(sy+Math.cos(phase)*4)-1,3,3);
+   if(i%4===0){ctx.fillRect(sx+drift-4,sy-1,9,1);ctx.fillRect(sx+drift,sy-5,1,9)}
+  }else if(kind==='cave'){
+   ctx.beginPath();ctx.moveTo(sx+drift,sy-4);ctx.lineTo(sx+3+drift,sy);ctx.lineTo(sx+drift,sy+4);ctx.lineTo(sx-3+drift,sy);ctx.closePath();ctx.fill();
+  }else if(kind==='ruins'){
+   ctx.fillRect(Math.round(sx+drift),Math.round(sy+Math.cos(phase)*3),2,3);
+  }else{
+   ctx.fillRect(Math.round(sx+drift),Math.round(sy+Math.cos(phase)*4),2,2);
+   if(kind==='forest'&&i%3===0){ctx.fillRect(sx+drift-2,sy,6,1);ctx.fillRect(sx+drift,sy-2,1,5)}
+  }
+ }
+ ctx.globalAlpha=1;
+ const tint=kind==='cave'?'#75c8ef':kind==='astral'?'#9b9eff':kind==='ruins'?'#c58d9b':kind==='forest'?'#8bd39a':'#f0d39a';
+ const glow=ctx.createRadialGradient(vw*.5,vh*.48,Math.min(vw,vh)*.12,vw*.5,vh*.48,Math.max(vw,vh)*.72);
+ glow.addColorStop(0,'#00000000');glow.addColorStop(1,tint+'24');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,vw,vh);
+ ctx.restore();
+}
 function draw(){
  ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake=Math.max(0,shake-.5)}
- drawWorld();
+ drawWorld();drawAtmosphere();
  for(const d of drops){const bob=Math.sin(worldTime*4+d.phase)*3;ctx.fillStyle=d.type==='crystal'?'#a5eff0':d.type==='potion'?'#e99aa7':'#a8d58a';ctx.fillRect(Math.round(d.x-cam.x)-4,Math.round(d.y-cam.y)-4+bob,8,8);ctx.fillStyle='#fff6';ctx.fillRect(Math.round(d.x-cam.x)-1,Math.round(d.y-cam.y)-5+bob,2,3)}
  for(const n of npcs)actor(n.x,n.y,n.color,'npc',n.name);
  if(game.flags.arielle&&player.region!==4)actor(companion.x,companion.y,'#8bd9e7','npc','Arielle');
