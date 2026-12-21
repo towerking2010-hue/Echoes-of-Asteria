@@ -1,0 +1,5 @@
+{
+  "name":"Echoes of Asteria","short_name":"Asteria","start_url":"./","display":"standalone",
+  "background_color":"#10172b","theme_color":"#10172b","orientation":"landscape",
+  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
