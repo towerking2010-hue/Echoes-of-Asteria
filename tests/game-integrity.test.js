@@ -114,3 +114,9 @@ test('pixel actors include directional player poses and walking/idle animation',
     assert.ok(game.includes(marker), 'missing sprite animation behavior: ' + marker);
   }
 });
+
+test('region landmark silhouettes and larger pixel actors are part of the renderer', () => {
+  for (const marker of ["const decorSeed=", "r.kind==='village'||r.kind==='forest'", "r.kind==='cave'", "r.kind==='ruins'", "ctx.fillStyle='#b5d9ef'", "step=3", "sx-24+px*step,sy-39+yy*step+bob"]) {
+    assert.ok(game.includes(marker), 'missing visual upgrade: ' + marker);
+  }
+});
