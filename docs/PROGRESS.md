@@ -70,3 +70,4 @@ Do not merge the draft PR or replace the existing main-branch build until the fu
 - The current workflow produces a **debug APK**, not a signed store/release package.
 - CI and browser smoke do not replace a real install/play session on a physical Android device.
 - Remaining release work: complete the full story and dungeon content pass, validate all five regions and the ending in a continuous playthrough, check touch controls/audio/performance on a Galaxy A31-class device, and publish a fresh APK only after those checks.
+- Added five optional, region-specific Star Memories as persistent lore collectibles. Each has a unique two-part story fragment, a small XP reward, a dedicated pixel-stone landmark, and a repeat-visit response; regression coverage checks the save flags, reward, dialogue and renderer.
