@@ -1,0 +1,41 @@
+/* Echoes of Asteria — GBA-inspired presentation layer */
+:root{color-scheme:dark;--ink:#26334b;--ink2:#354a68;--cream:#f7edcf;--gold:#f4d58b;--mint:#b7e4bd;--rose:#e79aa3;--frame:#d9c99d}
+*{box-sizing:border-box}
+html,body{background:#17243a;color:var(--cream);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+#game{image-rendering:pixelated;image-rendering:crisp-edges}
+#hud{padding:clamp(7px,1.4vw,14px);align-items:flex-start;gap:8px}
+.hudbox{background:linear-gradient(180deg,#344b69f2,#24354ff2);border:2px solid #a9b8b2;border-radius:5px;box-shadow:0 3px 0 #15243b,0 5px 14px #09132288;color:#fff4d8;text-shadow:1px 1px #1b2940;font-size:clamp(10px,1.5vw,13px);padding:7px 10px}
+#heroName{color:#f8e7b6;letter-spacing:.03em}
+.bar{height:8px;border:1px solid #15243b;background:#18273c;border-radius:1px;width:min(25vw,168px);margin-top:5px}
+.bar i{background:linear-gradient(90deg,#e96c75,#f5a18b);box-shadow:inset 0 1px #ffffff55}
+.bar.xp i{background:linear-gradient(90deg,#65b9a0,#a8e3b4)}
+#quest{top:76px;left:12px;max-width:min(230px,39vw);padding:8px 10px;background:#273b55ed;border:2px solid #a9b8b2;border-radius:4px;box-shadow:0 3px 0 #15243b;font-size:10px;color:#f8edcf}
+#quest b{color:#f4d58b!important;letter-spacing:.12em}
+#questDetail{color:#d2dfd3}
+#controls{padding:0 20px max(14px,env(safe-area-inset-bottom))}
+#pad{width:clamp(94px,17vw,128px);height:clamp(94px,17vw,128px)}
+.stick{background:#273c5dbb;border:2px solid #d3d0b6;border-radius:8px;box-shadow:inset 0 0 0 3px #17283d}
+.nub{border-radius:5px;background:#91b4b0;border:2px solid #e7e3c9;box-shadow:0 3px 0 #293c53}
+.actions{grid-template-columns:repeat(2,clamp(48px,8vw,62px));gap:8px}
+.act{height:clamp(46px,9vw,58px);border-radius:8px;border:2px solid #e2d6b6;background:linear-gradient(#496789,#2d4564);box-shadow:0 3px 0 #142238,0 4px 8px #0007;color:#fff3d4;text-shadow:1px 1px #192a42;font-size:10px}
+.act.primary{background:linear-gradient(#bd6b70,#874b5c)}
+#potionBtn{right:18px;bottom:155px;border:2px solid #f2d5c4;border-radius:6px;background:linear-gradient(#bd6678,#85465a);box-shadow:0 3px 0 #392a3e;color:#fff4df}
+#menu{background:#0c1725c9;backdrop-filter:blur(2px);padding:12px}
+.panel{width:min(600px,100%);max-height:88dvh;border:3px solid #d4c69d;border-radius:5px;background:linear-gradient(145deg,#344a68,#22354f);box-shadow:0 0 0 3px #17263d,0 18px 60px #000b;padding:clamp(14px,3vw,22px);color:#f8edcf}
+.panel h2{font-family:Georgia,serif;color:#f4d58b;text-shadow:1px 2px #26344b;font-size:clamp(22px,4vw,30px)}
+.panel p{color:#e2e4d4}
+.panel button,.choice{border:2px solid #c9c39f;border-radius:4px;background:linear-gradient(#58799a,#354e70);box-shadow:0 2px 0 #17263c;color:#fff3d4;padding:10px 12px}
+.item{background:#1c3049;border:1px solid #7c91a0;border-radius:3px;color:#fff0d0}
+.muted{color:#b9c9cb}
+.menu-grid button{min-height:52px;font-size:13px}
+#titleScreen{background:linear-gradient(180deg,#203956 0%,#31556b 52%,#1b344b 100%);overflow:hidden}
+#titleScreen:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 15%,#e5c98b55,transparent 45%),linear-gradient(180deg,transparent 65%,#101e35aa);pointer-events:none}
+.title-card{position:relative;z-index:1;padding:24px 20px;background:#1d3049dc;border:3px solid #d9c99d;box-shadow:0 0 0 4px #17243c,0 15px 40px #07101d88;max-width:500px}
+.title-mark{font-size:48px;color:#f4d58b;text-shadow:0 0 16px #f4d58b99}
+.title-card h1{color:#f8e8bd;text-shadow:2px 3px #1b2c46;letter-spacing:.08em}
+.title-card p{color:#d9e2d3}
+.title-sub{color:#c7d9cf!important}
+.title-card button{border:2px solid #d9c99d;border-radius:4px;background:linear-gradient(#55789a,#314b6b);box-shadow:0 3px 0 #14243a}
+.title-card button:first-of-type{background:linear-gradient(#c28b58,#8e6349);color:#fff5d9}
+#toast{background:#263c58;border:2px solid #f4d58b;border-radius:4px;color:#fff2d2;box-shadow:0 4px 16px #0008}
+@media(max-height:430px){#quest{top:68px}#controls{padding-bottom:max(9px,env(safe-area-inset-bottom))}#potionBtn{bottom:118px}}
