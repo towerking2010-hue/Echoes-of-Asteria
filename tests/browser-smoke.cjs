@@ -40,6 +40,10 @@ const server = http.createServer((req,res)=>{
     if(presentation.canvasRendering!=='pixelated' && presentation.canvasRendering!=='crisp-edges') throw new Error('Pixel rendering mode missing: '+JSON.stringify(presentation));
     fs.mkdirSync('artifacts',{recursive:true});
     await page.screenshot({path:'artifacts/asteria-redesign-preview.png'});
+    await page.locator('#menuBtn').click();
+    await page.locator('[data-tab="map"]').click();
+    if(!(await page.locator('.world-map-frame').isVisible())) throw new Error('Connected world map did not render');
+    await page.screenshot({path:'artifacts/asteria-world-map-preview.png'});
     if(errors.length) throw new Error('Browser runtime errors: '+errors.join(' | '));
     console.log('BROWSER_SMOKE_OK '+JSON.stringify(state));
   } catch(e) { console.error(e); process.exitCode=1; }
