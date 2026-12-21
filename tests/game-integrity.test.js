@@ -108,3 +108,9 @@ test('Android app backgrounding saves progress and clears held touch input', () 
   assert.match(game, /addEventListener\('pagehide',\(\)=>\{if\(gameStarted\)save\(true\)\}\)/);
   assert.match(game, /else\{last=performance\.now\(\)\}/);
 });
+
+test('pixel actors include directional player poses and walking/idle animation', () => {
+  for (const marker of ['const playerMoving=kind===\'player\'', 'direction===\'up\'', 'direction===\'left\'', 'direction===\'right\'', 'Math.floor(worldTime*10)%2', "kind==='slime'||kind==='wisp'"]) {
+    assert.ok(game.includes(marker), 'missing sprite animation behavior: ' + marker);
+  }
+});
