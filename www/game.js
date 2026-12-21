@@ -351,6 +351,7 @@ function drawPixelActor(x,y,kind,color,label){
  const playerMoving=kind==='player'&&(Math.abs(stick.x)+Math.abs(stick.y)>.08||keys.arrowup||keys.arrowdown||keys.arrowleft||keys.arrowright||keys.w||keys.a||keys.s||keys.d||!!tapTarget);
  const walkFrame=playerMoving?Math.floor(worldTime*10)%2:0,direction=kind==='player'?player.facing:'down';
  const rows=baseRows.map((row,index)=>{
+  row=row.padEnd(16,'.').slice(0,16);
   if(kind==='player'&&direction==='up'&&index>=2&&index<=5)return ['....55555555....','...5511111155...','...5144444415...','....14444441....'][index-2];
   if(kind==='player'&&walkFrame&&index===13)return '...11......11...';
   if(kind==='player'&&walkFrame&&index===14)return '..111......111..';
