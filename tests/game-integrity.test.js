@@ -117,10 +117,11 @@ test('pixel actors include directional player poses and walking/idle animation',
   }
 });
 
-test('region landmark silhouettes and larger pixel actors are part of the renderer', () => {
-  for (const marker of ["const seed=Math.abs(Math.sin(x*91.7+y*37.3)*10000)%1;", "r.kind==='village'||r.kind==='forest'", "r.kind==='cave'", "r.kind==='ruins'", "ctx.fillStyle='#b5d9ef'", "step=3", "sx-24+px*step,sy-39+yy*step+bob"]) {
+test('the active biome renderer uses handcrafted region landmarks and pixel actors', () => {
+  for (const marker of ["function drawRegionLandmarks(", "r.kind==='village'||r.kind==='forest'", "r.kind==='cave'", "r.kind==='ruins'", "ctx.fillStyle='#b5d9ef'", "step=3", "sx-24+px*step,sy-39+yy*step+bob", "if(!game.dungeon)drawRegionLandmarks()"]) {
     assert.ok(game.includes(marker), 'missing visual upgrade: ' + marker);
   }
+  assert.equal((game.match(/function drawWorld\(\)/g)||[]).length, 1, 'duplicate renderers must not shadow the active world art');
 });
 
 test('five optional Star Shrines provide permanent vitality, Ether and checkpoints', () => {
