@@ -225,3 +225,12 @@ test('smith upgrades persist and weapon damage is not double-counted', () => {
   assert.doesNotMatch(game, /let dmg=player\.attack\+\(game\.upgrades\.weapon\*6\)/);
   assert.match(game, /The Starfall Vault · Optional/);
 });
+
+test('refined animated pixel actors are actually used in the live world renderer', () => {
+  const draw = game.slice(game.indexOf('function draw(){'), game.indexOf('function beginSpiritTrial'));
+  assert.match(draw, /drawPixelActor\(player\.x,player\.y,'player'/);
+  assert.match(draw, /drawPixelActor\(e\.x,e\.y,e\.boss\?'boss':e\.kind/);
+  assert.match(draw, /drawPixelActor\(n\.x,n\.y,'npc'/);
+  assert.match(game, /if\(game\.dungeon&&x%8===4&&y%7===3\)/);
+  assert.match(game, /if\(!game\.dungeon\)drawRegionLandmarks\(\)/);
+});
