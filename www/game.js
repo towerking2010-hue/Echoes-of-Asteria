@@ -16,12 +16,34 @@ const quests=[
 {id:'sanctuary',title:'The Hollow King',desc:'Enter the Astral Sanctuary and end the silence.',goal:1},
 {id:'ending',title:'Asteria Remembers',desc:'The seven spirits have returned.',goal:1},{id:'niaLantern',title:'A Little Light',desc:'Help Nia craft a star lantern: bring 3 crystal shards and 2 moonleaf.',goal:1}
 ];
-const fresh=()=>({version:2,player:{x:25*TILE,y:26*TILE,hp:120,maxHp:120,level:1,xp:0,gold:0,attack:14,defense:0,region:0,facing:'down'},inventory:{potion:3,herb:0,crystal:0,moonleaf:0,ether:0},equipment:{weapon:0,armor:0},upgrades:{weapon:0,armor:0},flags:{rowan:false,arielle:false,life:false,dreams:false,memory:false,boss:false,ending:false,niaStarted:false,niaLantern:false},kills:{forest:0,cave:0,ruin:0},settings:{sound:true,showHints:true,screenShake:true},playTime:0,checkpoint:{region:0,x:25*TILE,y:26*TILE}});
+const fresh=()=>({version:2,player:{x:25*TILE,y:26*TILE,hp:120,maxHp:120,level:1,xp:0,gold:0,attack:14,defense:0,region:0,facing:'down'},inventory:{potion:3,herb:0,crystal:0,moonleaf:0,ether:0},equipment:{weapon:0,armor:0},upgrades:{weapon:0,armor:0},flags:{rowan:false,arielle:false,life:false,dreams:false,memory:false,boss:false,ending:false,niaStarted:false,niaLantern:false},kills:{forest:0,cave:0,ruin:0},settings:{sound:true,music:true,showHints:true,screenShake:true},playTime:0,checkpoint:{region:0,x:25*TILE,y:26*TILE}});
 let game=fresh(),player=game.player,cam={x:0,y:0},enemies=[],npcs=[],drops=[],hostileShots=[],particles=[],floating=[],keys={},stick={x:0,y:0},last=0,saveClock=0,menu=null,dialogue=null,toastTimer=0,shake=0,attackTimer=0,dodgeTimer=0,invulnerable=0,attackHeld=false,trial=null,joystickId=null,joyCenter={x:0,y:0},tapTarget=null,worldTime=0,gameStarted=false,companion={x:0,y:0};
 let vw=innerWidth,vh=innerHeight,dpr=1;
 function resize(){vw=innerWidth;vh=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);canvas.style.width=vw+'px';canvas.style.height=vh+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener('resize',resize);resize();
 let audioCtx=null;function sound(kind){if(!game.settings.sound)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),tones={sword:[240,.09,'sawtooth'],dodge:[520,.12,'sine'],echo:[660,.24,'triangle'],heal:[740,.18,'sine'],pickup:[880,.08,'sine']};const t=tones[kind]||tones.pickup;o.type=t[2];o.frequency.setValueAtTime(t[0],audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(80,t[0]*.62),audioCtx.currentTime+t[1]);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.055,audioCtx.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+t[1]);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+t[1]+.02)}catch(e){}}
+let musicClock=0,musicStep=0,musicRegion=-1;
+function musicUpdate(dt){
+ if(!gameStarted||!game.settings.music)return;
+ const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+ try{
+  if(!audioCtx)audioCtx=new C();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  musicClock+=dt;
+  const scales=[[392,440,523,587,659,587,523,440],[330,392,440,523,587,523,440,392],[294,349,440,494,587,494,440,349],[262,330,392,440,523,440,392,330],[220,262,330,392,494,392,330,262]];
+  if(musicRegion!==player.region){musicRegion=player.region;musicStep=0;musicClock=.5}
+  while(musicClock>=.52){
+   musicClock-=.52;
+   const seq=scales[player.region]||scales[0],hz=seq[musicStep%seq.length],now=audioCtx.currentTime;
+   const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+   o.type='triangle';o.frequency.setValueAtTime(hz,now);
+   g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(.018,now+.035);g.gain.exponentialRampToValueAtTime(.0001,now+.43);
+   o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.45);
+   if(musicStep%4===0){const pad=audioCtx.createOscillator(),pg=audioCtx.createGain();pad.type='sine';pad.frequency.setValueAtTime(hz/2,now);pg.gain.setValueAtTime(.0001,now);pg.gain.linearRampToValueAtTime(.009,now+.08);pg.gain.exponentialRampToValueAtTime(.0001,now+.72);pad.connect(pg);pg.connect(audioCtx.destination);pad.start(now);pad.stop(now+.74)}
+   musicStep++;
+  }
+ }catch(e){}
+}
 function notify(msg){const el=$('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100)}
 function say(title,lines,callback){dialogue={title,lines:Array.isArray(lines)?lines:[lines],index:0,callback};showDialogue()}
 function showDialogue(){menu='dialogue';$('menu').classList.add('open');const d=dialogue;$('panel').innerHTML='<div class="dialogue-head"><small>ASTERIA CHRONICLES</small><h2></h2></div><p class="dialogue-copy"></p><div class="row"><span class="muted" id="dialogueCount"></span><button id="dialogueNext">Continue ›</button></div>';$('panel').querySelector('h2').textContent=d.title;$('panel').querySelector('.dialogue-copy').textContent=d.lines[d.index];$('dialogueCount').textContent=(d.index+1)+' / '+d.lines.length;$('dialogueNext').onclick=()=>{if(d.index<d.lines.length-1){d.index++;showDialogue()}else{const cb=d.callback;dialogue=null;closeMenu();if(cb)cb()}}}
@@ -168,10 +190,10 @@ if(tab==='map'){
  const labels=regions.map((r,i)=>'<div class="world-map-label '+(i===player.region?'current':i<player.region?'visited':'locked')+'"><b>'+(i===player.region?'➤ ':'')+r.name+'</b><small>'+(i<player.region?'Discovered':i===player.region?'Current location':i===player.region+1?'Beyond the next passage':'Not yet discovered')+'</small></div>').join('');
  p.innerHTML='<small>ASTERIA · EXPLORER\'S CHART</small><h2>World Map</h2><div class="world-map-frame"><svg viewBox="0 0 454 150" role="img" aria-label="Connected map of the five regions">'+route+nodes+'</svg></div><div class="world-map-labels">'+labels+'</div><p class="muted">The golden route marks the journey so far. New passages open as the story echoes are restored.</p><p><button data-tab="menu">Back</button></p>';
 }
-if(tab==='settings'){p.innerHTML='<small>GAME OPTIONS</small><h2>Settings</h2><p><label><input type="checkbox" id="soundSetting" '+(game.settings.sound?'checked':'')+'> Sound effects</label></p><p><label><input type="checkbox" id="hintSetting" '+(game.settings.showHints?'checked':'')+'> Show exploration hints</label></p><p><label><input type="checkbox" id="shakeSetting" '+(game.settings.screenShake?'checked':'')+'> Screen shake</label></p><p><button data-tab="menu">Back</button></p>'}
+if(tab==='settings'){p.innerHTML='<small>GAME OPTIONS</small><h2>Settings</h2><p><label><input type="checkbox" id="musicSetting" '+(game.settings.music?'checked':'')+'> Ambient music</label></p><p><label><input type="checkbox" id="soundSetting" '+(game.settings.sound?'checked':'')+'> Sound effects</label></p><p><label><input type="checkbox" id="hintSetting" '+(game.settings.showHints?'checked':'')+'> Show exploration hints</label></p><p><label><input type="checkbox" id="shakeSetting" '+(game.settings.screenShake?'checked':'')+'> Screen shake</label></p><p><button data-tab="menu">Back</button></p>'}
 if(tab==='save'){save();menuPage('menu');notify('Saved to this device')}
 if(tab==='title'){p.innerHTML='<small>LEAVE THE JOURNEY</small><h2>Return to title?</h2><p>Your current progress will be saved on this device.</p><button id="titleYes">Return to title</button><button data-tab="menu">Cancel</button>'}
-p.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>menuPage(b.dataset.tab));if($('resume'))$('resume').onclick=closeMenu;if($('usePotion'))$('usePotion').onclick=()=>{usePotion();menuPage('inventory')};if($('soundSetting'))$('soundSetting').onchange=e=>game.settings.sound=e.target.checked;if($('hintSetting'))$('hintSetting').onchange=e=>game.settings.showHints=e.target.checked;if($('shakeSetting'))$('shakeSetting').onchange=e=>game.settings.screenShake=e.target.checked;if($('titleYes'))$('titleYes').onclick=()=>{save(true);closeMenu();showTitle()}}
+p.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>menuPage(b.dataset.tab));if($('resume'))$('resume').onclick=closeMenu;if($('usePotion'))$('usePotion').onclick=()=>{usePotion();menuPage('inventory')};if($('musicSetting'))$('musicSetting').onchange=e=>{game.settings.music=e.target.checked;if(e.target.checked){musicClock=.52;musicUpdate(0)}save(true)};if($('soundSetting'))$('soundSetting').onchange=e=>game.settings.sound=e.target.checked;if($('hintSetting'))$('hintSetting').onchange=e=>game.settings.showHints=e.target.checked;if($('shakeSetting'))$('shakeSetting').onchange=e=>game.settings.screenShake=e.target.checked;if($('titleYes'))$('titleYes').onclick=()=>{save(true);closeMenu();showTitle()}}
 function showTitle(){gameStarted=false;$('titleScreen').classList.add('show')}
 function startGame(newGame){if(newGame){game=fresh();saveClock=0;player=game.player;localStorage.removeItem('asteria-save');localStorage.removeItem('asteria-save-v2');save(true)}else if(!load()){game=fresh();player=game.player}player=game.player;companion.x=player.x-28;companion.y=player.y+12;gameStarted=true;$('titleScreen').classList.remove('show');map=makeMap();spawnWorld();hud();last=performance.now();try{draw()}catch(error){drawEmergencyScene(error)}if(!isComplete('rowan')&&player.region===0&&newGame&&game.settings.showHints)notify('Find Elder Rowan near the village square')}
 $('menuBtn').onclick=()=>menuPage('menu');$('interact').onclick=interact;$('attack').onclick=doAttack;$('dodge').onclick=dodge;$('skill').onclick=useEcho;$('potionBtn').onclick=usePotion;
@@ -300,7 +322,7 @@ function draw(){
  ctx.restore();
 }
 
-function frame(t){const dt=Math.min(.045,Math.max(0,(t-last)/1000));last=t;try{update(dt);if(gameStarted)draw()}catch(error){drawEmergencyScene(error)}requestAnimationFrame(frame)}
+function frame(t){const dt=Math.min(.045,Math.max(0,(t-last)/1000));last=t;try{update(dt);musicUpdate(dt);if(gameStarted)draw()}catch(error){drawEmergencyScene(error)}requestAnimationFrame(frame)}
 $('newGame').onclick=()=>startGame(true);$('continueGame').onclick=()=>startGame(false);$('continueGame').disabled=!localStorage.getItem('asteria-save-v2')&&!localStorage.getItem('asteria-save');
 const saved=!!(localStorage.getItem('asteria-save-v2')||localStorage.getItem('asteria-save'));$('continueGame').style.opacity=saved?'1':'.45';
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
