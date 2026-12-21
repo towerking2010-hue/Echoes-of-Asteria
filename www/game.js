@@ -211,7 +211,7 @@ function drawWorld(){
     ctx.fillStyle='#e9d4a355';if(seed>.35)ctx.fillRect(sx+11,sy+13,3,3);
     if(seed>.72){ctx.fillStyle='#b69b72';ctx.fillRect(sx+23,sy+7,3,2)}
    }else if(game.dungeon){
-    if(x%8===4&&y%7===3){
+    if(game.dungeon&&x%8===4&&y%7===3){
      ctx.fillStyle='#9bb7ff22';ctx.fillRect(sx+6,sy+6,20,20);
      ctx.fillStyle='#cbd9ff99';ctx.fillRect(sx+15,sy+3,2,26);ctx.fillRect(sx+3,sy+15,26,2);
      ctx.fillStyle='#f4e7b5';ctx.fillRect(sx+14,sy+14,4,4);
