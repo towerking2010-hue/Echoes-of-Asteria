@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const { lockLandscape } = require('../scripts/lock-landscape');
 const html = fs.readFileSync('www/index.html', 'utf8');
 const game = fs.readFileSync('www/game.js', 'utf8');
 const manifest = JSON.parse(fs.readFileSync('www/manifest.webmanifest', 'utf8'));
@@ -29,8 +30,16 @@ test('mobile manifest requests landscape orientation', () => {
   assert.equal(manifest.orientation, 'landscape');
 });
 
-test('service worker caches the offline game shell', () => {
+test('Android launcher manifest is locked to landscape', () => {
+  const fixture = '<manifest><application><activity android:name=".MainActivity"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity></application></manifest>';
+  assert.match(lockLandscape(fixture), /android:screenOrientation="landscape"/);
+  assert.throws(() => lockLandscape('<manifest><application/></manifest>'), /launcher activity/);
+});
+
+test('service worker caches and updates the offline game shell', () => {
   const sw = fs.readFileSync('www/sw.js', 'utf8');
-  assert.match(sw, /addAll/);
-  assert.match(sw, /game.js/);
+  assert.match(sw, /asteria-shell-v2/);
+  assert.match(sw, /skipWaiting/);
+  assert.match(sw, /clients\.claim/);
+  assert.match(sw, /game\.js/);
 });
