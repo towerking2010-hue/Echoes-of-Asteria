@@ -20,6 +20,7 @@ Last updated: 2026-12-21
 - Turn-based Spirit Trials for Life, Dreams and Memory with Strike, Guard, Ether Technique, Potion and Arielle Bond actions. These encounters share the player's health, inventory, equipment progression and story flags with real-time overworld combat.
 - Regression tests for visual integration, navigable map routes, world-map UI and hybrid trial behavior.
 - Browser smoke test expanded to capture gameplay and world-map previews; workflow configured to publish those previews alongside the debug APK.
+- Original synthesized ambient score with five region-specific musical palettes, a saved music toggle, and mobile audio-context unlock from the Begin/Continue gesture.
 
 ## Validation status
 
@@ -33,7 +34,7 @@ Last updated: 2026-12-21
 2. Produce complete player, NPC, companion, enemy and boss sprite sheets with directional walk/idle/attack/hurt/cast animations.
 3. Build the genuinely connected continent, dungeons, interiors, shortcuts, secrets and optional exploration content.
 4. Complete and balance real-time combat, spirit trials, bosses, progression, quests, items, equipment and companion abilities.
-5. Finish all story content, dialogue, character moments, original music and sound design.
+5. Finish all story content, dialogue, character moments, and a fuller original music and sound-design pass; the first regional ambient score is now in place.
 6. Complete the full UI set: bag, equipment, quest journal, discovered-area map, spirit bonds, settings, save management and battle screens.
 7. Add accessibility options, localization readiness, performance profiling and save migration coverage.
 8. Test on physical Android devices including the Galaxy A31; fix touch, aspect-ratio, lifecycle, offline and performance issues.
