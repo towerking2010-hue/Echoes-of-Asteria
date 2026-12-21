@@ -1,0 +1,47 @@
+name: Build Android APK from uploaded source ZIP
+on:
+  push:
+    paths:
+      - "echoes-of-asteria-source.zip"
+      - ".github/workflows/build-apk-from-upload.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract uploaded project
+        run: |
+          test -f echoes-of-asteria-source.zip
+          unzip -o echoes-of-asteria-source.zip -d .
+          test -f package.json
+          test -f www/index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install dependencies
+        run: npm install
+      - name: Run tests
+        run: npm test
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Sync web assets
+        run: npx cap sync android
+      - name: Lock Android to landscape
+        run: npm run android:lock-landscape
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: echoes-of-asteria-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
