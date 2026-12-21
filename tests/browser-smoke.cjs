@@ -60,13 +60,13 @@ const server = http.createServer((req,res)=>{
     await vaultPage.reload({waitUntil:'networkidle'});
     await vaultPage.getByRole('button',{name:'Continue Journey'}).click();
     await vaultPage.waitForFunction(()=>document.querySelector('#areaName')?.textContent==='Starfall Vault');
+    await vaultPage.screenshot({path:'artifacts/asteria-vault-preview.png'});
     await vaultPage.locator('#interact').click();
     await vaultPage.locator('#dialogueNext').click();
     await vaultPage.waitForFunction(()=>document.querySelector('#areaName')?.textContent==='Forgotten Kingdom');
     const returned=await vaultPage.evaluate(()=>JSON.parse(localStorage.getItem('asteria-save-v2')||'{}'));
     if(returned.dungeon||returned.dungeonReturn!==null)throw new Error('Vault return did not clear dungeon state');
     if(vaultErrors.length)throw new Error('Vault browser runtime errors: '+vaultErrors.join(' | '));
-    await vaultPage.screenshot({path:'artifacts/asteria-vault-preview.png'});
     await vaultPage.close();
     if(errors.length) throw new Error('Browser runtime errors: '+errors.join(' | '));
     console.log('BROWSER_SMOKE_OK '+JSON.stringify(state));
