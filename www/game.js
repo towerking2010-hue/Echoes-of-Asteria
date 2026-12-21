@@ -138,9 +138,109 @@ if(game.flags.arielle){const cd=Math.hypot(player.x-companion.x,player.y-compani
 if(!game.dungeon&&player.region<4&&player.x>(MAP_W-2)*TILE){exitEast();}if(!game.dungeon&&player.region>0&&player.x<2*TILE){changeRegion(player.region-1,{x:(MAP_W-3)*TILE,y:26*TILE})}
 saveClock+=dt;if(saveClock>35){saveClock=0;save(true)}}
 function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
-function drawWorld(){const r=region();ctx.fillStyle=r.dark;ctx.fillRect(0,0,vw,vh);cam.x=clamp(player.x-vw/2,0,MAP_W*TILE-vw);cam.y=clamp(player.y-vh/2,0,MAP_H*TILE-vh);const x0=Math.floor(cam.x/TILE),y0=Math.floor(cam.y/TILE),x1=Math.ceil((cam.x+vw)/TILE)+1,y1=Math.ceil((cam.y+vh)/TILE)+1;
-for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const t=map[y]?.[x];if(!t)continue;const sx=x*TILE-cam.x,sy=y*TILE-cam.y;ctx.fillStyle=t.blocked?(game.dungeon?'#11172e':'#172b34'):(game.dungeon?'#3a3d68':r.ground);ctx.fillRect(sx,sy,TILE+1,TILE+1);if(!t.blocked){const seed=Math.abs(Math.sin(x*91.7+y*17.3));if(game.dungeon&&x%8===4&&y%7===3){ctx.fillStyle='#9bb7ff22';ctx.fillRect(sx+7,sy+7,18,18);ctx.fillStyle='#cbd9ff88';ctx.fillRect(sx+15,sy+4,2,24);ctx.fillRect(sx+4,sy+15,24,2);ctx.fillRect(sx+10,sy+10,12,12)}if(seed>.86){ctx.fillStyle=r.accent+'55';ctx.fillRect(sx+7,sy+9,3,3);ctx.fillRect(sx+19,sy+22,2,2)}if(r.kind==='forest'&&seed>.94){ctx.fillStyle='#15392d';ctx.beginPath();ctx.arc(sx+16,sy+12,13,0,7);ctx.fill();ctx.fillStyle='#3f7654';ctx.fillRect(sx+13,sy+13,6,17)}if(r.kind==='cave'&&seed>.9){ctx.fillStyle='#a5ddeb44';ctx.beginPath();ctx.moveTo(sx+8,sy+30);ctx.lineTo(sx+15,sy+3);ctx.lineTo(sx+21,sy+30);ctx.fill()}}else{ctx.fillStyle='#0003';ctx.fillRect(sx+2,sy+3,28,28);ctx.fillStyle='#ffffff0c';ctx.fillRect(sx+4,sy+4,24,3)}}
-if(player.region<4&&!game.dungeon){const gx=(MAP_W-1)*TILE-cam.x;ctx.fillStyle=r.accent+'66';ctx.fillRect(gx-22,0,22,vh);ctx.fillStyle=r.accent;ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('NEXT →',gx-34,vh/2)}
+function drawWorld(){
+ const r=region();
+ ctx.fillStyle=game.dungeon?'#171d3b':r.dark;ctx.fillRect(0,0,vw,vh);
+ cam.x=clamp(player.x-vw/2,0,MAP_W*TILE-vw);
+ cam.y=clamp(player.y-vh/2,0,MAP_H*TILE-vh);
+ const x0=Math.floor(cam.x/TILE),y0=Math.floor(cam.y/TILE);
+ const x1=Math.ceil((cam.x+vw)/TILE)+1,y1=Math.ceil((cam.y+vh)/TILE)+1;
+ const hash=(x,y)=>Math.abs(Math.sin(x*127.1+y*311.7)*43758.5453)%1;
+ const isPath=(x,y)=>{
+  if(game.dungeon)return false;
+  if(player.region===0)return (y>=24&&y<=27&&x>=4&&x<=58)||(x>=26&&x<=29&&y>=7&&y<=37);
+  if(player.region===4)return (y>=24&&y<=27&&x>=3&&x<=55)||(x>=43&&x<=50&&y>=18&&y<=24);
+  return (y>=24&&y<=27&&x>=3&&x<=55)||(x>=50&&x<=53&&y>=6&&y<=27);
+ };
+ for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+  const t=map[y]?.[x];if(!t)continue;
+  const sx=Math.floor(x*TILE-cam.x),sy=Math.floor(y*TILE-cam.y),seed=hash(x,y);
+  const path=isPath(x,y);
+  if(t.blocked){
+   if(game.dungeon){
+    ctx.fillStyle='#151b38';ctx.fillRect(sx,sy,TILE+1,TILE+1);
+    ctx.fillStyle='#303b63';ctx.fillRect(sx+2,sy+2,28,27);
+    ctx.fillStyle='#7182a4';ctx.fillRect(sx+3,sy+2,25,3);
+    ctx.fillStyle='#20294b';ctx.fillRect(sx+4,sy+7,24,19);
+    if(seed>.48){ctx.fillStyle='#8ea4d0';ctx.fillRect(sx+7,sy+8,3,2);ctx.fillRect(sx+22,sy+22,4,2)}
+   }else if(r.kind==='village'||r.kind==='forest'){
+    // Layered, stepped tree canopy with a dark pixel outline and warm highlights.
+    ctx.fillStyle='#142c2b';ctx.fillRect(sx+5,sy+11,23,19);
+    ctx.fillRect(sx+9,sy+5,15,24);ctx.fillRect(sx+12,sy+1,9,13);
+    ctx.fillStyle=r.kind==='forest'?'#1b4939':'#28513b';
+    ctx.fillRect(sx+3,sy+10,26,15);ctx.fillRect(sx+7,sy+5,19,18);
+    ctx.fillStyle=r.kind==='forest'?'#347653':'#3e7950';
+    ctx.fillRect(sx+7,sy+8,19,13);ctx.fillRect(sx+11,sy+3,12,13);
+    ctx.fillStyle=r.kind==='forest'?'#70a96c':'#83ad70';
+    ctx.fillRect(sx+9,sy+7,6,4);ctx.fillRect(sx+19,sy+12,5,3);
+    ctx.fillStyle='#b3c982';if(seed>.42)ctx.fillRect(sx+17,sy+5,3,2);
+    ctx.fillStyle='#604a38';ctx.fillRect(sx+14,sy+24,5,8);
+    ctx.fillStyle='#182f2c';ctx.fillRect(sx+12,sy+30,9,2);
+   }else if(r.kind==='cave'){
+    ctx.fillStyle='#1e2945';ctx.fillRect(sx+3,sy+5,27,26);
+    ctx.fillStyle='#344767';ctx.fillRect(sx+6,sy+3,20,26);
+    ctx.fillStyle='#647f9d';ctx.fillRect(sx+9,sy+1,14,19);
+    ctx.fillStyle='#a6d9e4';ctx.fillRect(sx+12,sy+4,4,12);
+    ctx.fillStyle='#d7f5f0';ctx.fillRect(sx+13,sy+5,2,7);
+    ctx.fillStyle='#283750';ctx.fillRect(sx+7,sy+24,19,5);
+   }else if(r.kind==='ruins'){
+    ctx.fillStyle='#29263d';ctx.fillRect(sx+3,sy+3,27,28);
+    ctx.fillStyle='#5b526a';ctx.fillRect(sx+6,sy+2,20,25);
+    ctx.fillStyle='#a08d91';ctx.fillRect(sx+6,sy+2,20,4);
+    ctx.fillStyle='#746b7c';ctx.fillRect(sx+9,sy+8,14,18);
+    ctx.fillStyle='#bda7a5';ctx.fillRect(sx+11,sy+8,4,5);
+    ctx.fillStyle='#343248';ctx.fillRect(sx+18,sy+15,5,12);
+    if(seed>.5){ctx.fillStyle='#d8b6a9';ctx.fillRect(sx+4,sy+27,5,3)}
+   }else{
+    ctx.fillStyle='#252b55';ctx.fillRect(sx+3,sy+4,27,27);
+    ctx.fillStyle='#4a5686';ctx.fillRect(sx+6,sy+2,21,24);
+    ctx.fillStyle='#8297c7';ctx.fillRect(sx+9,sy+4,15,17);
+    ctx.fillStyle='#d6e7ef';ctx.fillRect(sx+13,sy+7,6,12);
+    ctx.fillStyle='#fff0b7';ctx.fillRect(sx+15,sy+9,2,7);
+    ctx.fillStyle='#36436f';ctx.fillRect(sx+8,sy+25,18,4);
+   }
+  }else{
+   const base=game.dungeon?'#343b66':path?(r.kind==='village'?'#9a805b':r.kind==='forest'?'#63745a':r.kind==='cave'?'#58617c':r.kind==='ruins'?'#766a70':'#77749a'):r.ground;
+   ctx.fillStyle=base;ctx.fillRect(sx,sy,TILE+1,TILE+1);
+   // A restrained checker of hand-placed pixel flecks prevents flat, repetitive ground.
+   ctx.fillStyle=game.dungeon?'#6576a022':path?'#f1d7a022':r.accent+'18';
+   if((x+y)%2===0)ctx.fillRect(sx+1,sy+1,30,1);
+   if(seed>.22)ctx.fillRect(sx+4+Math.floor(seed*17),sy+5+Math.floor(seed*13),2,2);
+   if(path){
+    ctx.fillStyle='#3b3a3c33';ctx.fillRect(sx+3,sy+8,5,2);ctx.fillRect(sx+20,sy+22,7,2);
+    ctx.fillStyle='#e9d4a355';if(seed>.35)ctx.fillRect(sx+11,sy+13,3,3);
+    if(seed>.72){ctx.fillStyle='#b69b72';ctx.fillRect(sx+23,sy+7,3,2)}
+   }else if(game.dungeon){
+    if(x%8===4&&y%7===3){
+     ctx.fillStyle='#9bb7ff22';ctx.fillRect(sx+6,sy+6,20,20);
+     ctx.fillStyle='#cbd9ff99';ctx.fillRect(sx+15,sy+3,2,26);ctx.fillRect(sx+3,sy+15,26,2);
+     ctx.fillStyle='#f4e7b5';ctx.fillRect(sx+14,sy+14,4,4);
+    }
+    if(seed>.76){ctx.fillStyle='#a9baff';ctx.fillRect(sx+8,sy+9,2,2)}
+   }else if(r.kind==='village'||r.kind==='forest'){
+    // Grass blades, clover and occasional tiny flowers at the tile scale.
+    if(seed>.34){ctx.fillStyle=r.kind==='forest'?'#1d4938':'#315b43';ctx.fillRect(sx+7,sy+19,2,5);ctx.fillRect(sx+10,sy+17,2,4)}
+    if(seed>.69){ctx.fillStyle='#d7c77e';ctx.fillRect(sx+21,sy+10,2,2);ctx.fillStyle='#fff0b9';ctx.fillRect(sx+22,sy+9,1,1)}
+    if(seed>.86){ctx.fillStyle='#d6a2a2';ctx.fillRect(sx+5,sy+26,2,2);ctx.fillStyle='#f5d7bd';ctx.fillRect(sx+6,sy+25,1,1)}
+    if(r.kind==='forest'&&seed>.91){ctx.fillStyle='#a1c87a';ctx.fillRect(sx+25,sy+5,3,2);ctx.fillRect(sx+26,sy+3,1,6)}
+   }else if(r.kind==='cave'){
+    if(seed>.55){ctx.fillStyle='#7798b844';ctx.fillRect(sx+6,sy+8,3,3);ctx.fillStyle='#d1f4ef';ctx.fillRect(sx+7,sy+9,1,1)}
+    if(seed>.82){ctx.fillStyle='#83d8e0';ctx.fillRect(sx+23,sy+21,3,7);ctx.fillStyle='#d9ffff';ctx.fillRect(sx+24,sy+22,1,4)}
+   }else if(r.kind==='ruins'){
+    if(seed>.42){ctx.fillStyle='#c7a9a344';ctx.fillRect(sx+6,sy+8,6,2);ctx.fillRect(sx+19,sy+22,8,2)}
+    if(seed>.82){ctx.fillStyle='#d4b8a8';ctx.fillRect(sx+13,sy+13,2,2)}
+   }else{
+    ctx.fillStyle='#a9b8e744';if(seed>.36)ctx.fillRect(sx+7,sy+7,2,2);
+    if(seed>.8){ctx.fillStyle='#fff0b7';ctx.fillRect(sx+23,sy+21,3,3);ctx.fillRect(sx+24,sy+19,1,7);ctx.fillRect(sx+21,sy+22,7,1)}
+   }
+  }
+ }
+ if(player.region<4&&!game.dungeon){
+  const gx=(MAP_W-1)*TILE-cam.x;
+  ctx.fillStyle=r.accent+'55';ctx.fillRect(gx-22,0,22,vh);
+  ctx.fillStyle=r.accent;ctx.font='900 11px ui-monospace,monospace';ctx.textAlign='center';
+  ctx.fillText('NEXT →',gx-34,vh/2);
+ }
 }
 const pixelSprites={
 player:['................','......1111......','.....122221.....','....12222221....','....12244221....','....12244421....','.....122221.....','......1551......','.....155551.....','....13333331....','....13333331....','.....133331.....','.....1.11.1.....','.....1.11.1.....','....11...11.....','................'],
