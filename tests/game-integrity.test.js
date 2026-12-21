@@ -210,6 +210,8 @@ test('Starfall Vault is a persistent optional dungeon with a return portal, sent
   assert.match(game, /role:'vaultExit'/);
   assert.match(game, /role:'vaultChest'/);
   assert.match(game, /vaultSentinel:true/);
+  assert.match(game, /vaultSentinel:true,boss:true,phase:1,rangedCd:2\.8/);
+  assert.match(game, /function defeat\(e\)\{if\(e\.boss&&!e\.vaultSentinel\)/);
   assert.match(game, /game\.flags\.vaultCleared=true/);
   assert.match(game, /game\.flags\.vaultCache=true/);
   assert.match(game, /Entered the Starfall Vault/);
