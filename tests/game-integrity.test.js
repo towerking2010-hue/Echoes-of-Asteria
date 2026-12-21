@@ -120,3 +120,13 @@ test('region landmark silhouettes and larger pixel actors are part of the render
     assert.ok(game.includes(marker), 'missing visual upgrade: ' + marker);
   }
 });
+
+test('five optional Star Shrines provide permanent vitality, Ether and checkpoints', () => {
+  for (const flag of ['shrine0:false','shrine1:false','shrine2:false','shrine3:false','shrine4:false']) {
+    assert.ok(game.includes(flag), 'missing shrine save flag ' + flag);
+  }
+  assert.match(game, /Ancient Star Shrines are optional exploration rewards and durable checkpoints/);
+  assert.match(game, /role:'shrine'/);
+  assert.match(game, /player\.maxHp\+=8;player\.hp=player\.maxHp;game\.inventory\.ether\+\+/);
+  assert.match(game, /game\.checkpoints?=\{region:player\.region,x:player\.x,y:player\.y\}/);
+});
