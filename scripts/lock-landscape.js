@@ -7,7 +7,7 @@ if (!fs.existsSync(manifestPath)) {
 }
 
 let xml = fs.readFileSync(manifestPath, 'utf8');
-const activities = [...xml.matchAll(/<activity\\b[^>]*>[\\s\\S]*?<\\/activity>/g)].map(match => match[0]);
+const activities = [...xml.matchAll(/<activity\b[^>]*>[\s\S]*?<\/activity>/g)].map(match => match[0]);
 const launcher = activities.find(block =>
   block.includes('android.intent.action.MAIN') &&
   block.includes('android.intent.category.LAUNCHER')
@@ -19,7 +19,7 @@ if (!selected) {
   process.exit(1);
 }
 
-const openingTag = selected.match(/<activity\\b[^>]*>/s)[0];
+const openingTag = selected.match(/<activity\b[^>]*>/s)[0];
 let landscapeTag;
 if (/android:screenOrientation="[^"]*"/.test(openingTag)) {
   landscapeTag = openingTag.replace(/android:screenOrientation="[^"]*"/, 'android:screenOrientation="landscape"');
