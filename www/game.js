@@ -75,13 +75,15 @@ let map=makeMap();
 function solidAt(x,y){const tx=Math.floor(x/TILE),ty=Math.floor(y/TILE);return !map[ty]||!map[ty][tx]||map[ty][tx].blocked}
 function canMove(x,y){const r=10;return !solidAt(x-r,y-r)&&!solidAt(x+r,y-r)&&!solidAt(x-r,y+r)&&!solidAt(x+r,y+r)}
 function spawnWorld(){enemies=[];npcs=[];drops=[];hostileShots=[];const r=player.region;
+if(game.dungeon){npcs.push({id:'vault-exit',name:'Return Portal',x:5*TILE,y:22*TILE,color:'#b9c9ff',role:'vaultExit'});if(!game.flags.vaultCache)npcs.push({id:'vault-cache',name:'Starfall Reliquary',x:56*TILE,y:22*TILE,color:'#f3d58a',role:'vaultChest'});for(const [kind,x,y] of [['wraith',15,8],['knight',30,8],['wisp',49,8],['golem',29,35],['wraith',49,35]])spawnEnemy(kind,x,y);if(!game.flags.vaultCleared)enemies.push({id:'vault-sentinel',kind:'knight',x:48*TILE,y:22*TILE,hp:460,maxHp:460,speed:39,damage:23,color:'#d9b7e9',attackCd:1.1,hit:0,vaultSentinel:true});return}
+
 // Ancient Star Shrines are optional exploration rewards and durable checkpoints.
 npcs.push({id:'shrine-'+r,index:r,name:'Star Shrine',x:(18+r*7)*TILE,y:25*TILE,color:'#f3d58a',role:'shrine'});
 const loreSpots=[{x:48,y:25},{x:52,y:21},{x:52,y:21},{x:52,y:21},{x:40,y:20}];const lore=loreSpots[r];if(!game.flags['lore'+r])npcs.push({id:'lore-'+r,index:r,name:'Star Memory',x:lore.x*TILE,y:lore.y*TILE,color:'#c4d9f2',role:'lore'});
 if(r===0){npcs.push({id:'rowan',name:'Elder Rowan',x:29*TILE,y:22*TILE,color:'#d7c3a0',role:'elder'},...(game.flags.arielle?[]:[{id:'arielle',name:'Arielle',x:24*TILE,y:20*TILE,color:'#8bd9e7',role:'companion'}]),{id:'smith',name:'Kael the Smith',x:35*TILE,y:25*TILE,color:'#d58b63',role:'smith'},{id:'herbalist',name:'Mira the Herbalist',x:17*TILE,y:27*TILE,color:'#a7d58a',role:'herbalist'},{id:'child',name:'Little Nia',x:40*TILE,y:18*TILE,color:'#e6b3cf',role:'child'})}
 else if(r===1){for(let i=0;i<8;i++)spawnEnemy('slime',9+(i*7)%44,8+(i*9)%27);if(!isComplete('life'))npcs.push({id:'life',name:'Spirit of Life',x:52*TILE,y:7*TILE,color:'#c6f4d2',role:'echo'})}
 else if(r===2){for(let i=0;i<9;i++)spawnEnemy(i%3===0?'golem':'wisp',8+(i*11)%46,7+(i*7)%29);if(!isComplete('dreams'))npcs.push({id:'dreams',name:'Spirit of Dreams',x:52*TILE,y:7*TILE,color:'#9ceafa',role:'echo'})}
-else if(r===3){for(let i=0;i<10;i++)spawnEnemy(i%3===0?'knight':'wraith',8+(i*9)%47,7+(i*8)%28);if(!isComplete('memory'))npcs.push({id:'memory',name:'Spirit of Memory',x:52*TILE,y:7*TILE,color:'#f2c4f5',role:'echo'})}
+else if(r===3){for(let i=0;i<10;i++)spawnEnemy(i%3===0?'knight':'wraith',8+(i*9)%47,7+(i*8)%28);if(!isComplete('memory'))npcs.push({id:'memory',name:'Spirit of Memory',x:52*TILE,y:7*TILE,color:'#f2c4f5',role:'echo'})};npcs.push({id:'vault-gate',name:'Starfall Vault',x:15*TILE,y:25*TILE,color:'#b9c9ff',role:'vaultGate'})
 else{if(!isComplete('boss')){enemies.push({id:'hollow-king',kind:'boss',x:47*TILE,y:21*TILE,hp:950,maxHp:950,speed:43,damage:24,attackCd:1.4,rangedCd:2.2,phase:1,boss:true})}else npcs.push({id:'arielle-end',name:'Arielle',x:46*TILE,y:20*TILE,color:'#8bd9e7',role:'ending'})}
  // One tucked-away cache rewards exploration in every region.
  const cacheSpots=[{x:39,y:17},{x:42,y:15},{x:40,y:17},{x:42,y:17},{x:39,y:17}],spot=cacheSpots[r];
