@@ -169,3 +169,12 @@ test('five regional treasure caches are discoverable, persistent and grant disti
   assert.match(game, /function drawTreasureChest\(/);
   assert.match(game, /n\.role==='chest'\)drawTreasureChest/);
 });
+
+test('refined pixel-art actors use normalized frames, layered palettes and animated details', () => {
+  assert.match(game, /row=row\.padEnd\(16,'\.'\)\.slice\(0,16\)/);
+  assert.match(game, /player:\{'1':'#263248','2':'#4775a8','3':'#8eb7d8'/);
+  assert.match(game, /boss:\{'1':'#302746','2':'#87506f','3':'#d68c9e'/);
+  assert.match(game, /ctx\.arc\(sx,sy-18,27,0,Math\.PI\*2\)/);
+  assert.match(game, /ctx\.arc\(sx\+f\.x\*17,sy-9\+f\.y\*17,10/);
+  assert.match(game, /if\(kind==='player'&&walkFrame&&index===13\)/);
+});
