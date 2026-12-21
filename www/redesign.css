@@ -39,3 +39,12 @@ html,body{background:#17243a;color:var(--cream);font-family:ui-rounded,"Trebuche
 .title-card button:first-of-type{background:linear-gradient(#c28b58,#8e6349);color:#fff5d9}
 #toast{background:#263c58;border:2px solid #f4d58b;border-radius:4px;color:#fff2d2;box-shadow:0 4px 16px #0008}
 @media(max-height:430px){#quest{top:68px}#controls{padding-bottom:max(9px,env(safe-area-inset-bottom))}#potionBtn{bottom:118px}}
+
+.world-map-frame{margin:12px 0;padding:12px 8px;background:#182b43;border:2px solid #a8b5a5;box-shadow:inset 0 0 0 3px #253c57}
+.world-map-frame svg{display:block;width:100%;height:auto;image-rendering:pixelated}
+.world-map-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.world-map-label{display:flex;flex-direction:column;gap:3px;padding:8px;background:#1d3049;border:1px solid #657f91;color:#f7edcf;font-size:11px}
+.world-map-label small{color:#bdc9bf;font-size:10px}
+.world-map-label.current{border:2px solid #f1d18a;background:#35475c}
+.world-map-label.locked{opacity:.58}
+@media(max-width:430px){.world-map-labels{grid-template-columns:1fr}}
