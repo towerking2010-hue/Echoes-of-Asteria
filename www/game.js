@@ -325,6 +325,8 @@ function draw(){
 function frame(t){const dt=Math.min(.045,Math.max(0,(t-last)/1000));last=t;try{update(dt);musicUpdate(dt);if(gameStarted)draw()}catch(error){drawEmergencyScene(error)}requestAnimationFrame(frame)}
 $('newGame').onclick=()=>startGame(true);$('continueGame').onclick=()=>startGame(false);$('continueGame').disabled=!localStorage.getItem('asteria-save-v2')&&!localStorage.getItem('asteria-save');
 const saved=!!(localStorage.getItem('asteria-save-v2')||localStorage.getItem('asteria-save'));$('continueGame').style.opacity=saved?'1':'.45';
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};stick.x=0;stick.y=0;attackHeld=false;tapTarget=null;if(gameStarted)save(true);if(audioCtx&&audioCtx.state==='running')audioCtx.suspend().catch(()=>{})}else{last=performance.now()}});
+addEventListener('pagehide',()=>{if(gameStarted)save(true)});
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 requestAnimationFrame(frame);
 })();
