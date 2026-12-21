@@ -39,7 +39,7 @@ test('Nia side quest has start, resource gate, reward and saved completion state
 });
 
 test('main quest tracker reports guardian defeat progress', () => {
-  for (const marker of ['game.kills.forest+/3', 'game.kills.cave+/4', 'game.kills.ruin+/5']) {
+  for (const marker of ["game.kills.forest+'/3", "game.kills.cave+'/4", "game.kills.ruin+'/5"]) {
     assert.ok(game.includes(marker), 'missing objective progress: ' + marker);
   }
 });
