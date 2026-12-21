@@ -475,11 +475,11 @@ function draw(){
  ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake=Math.max(0,shake-.5)}
  drawWorld();drawAtmosphere();
  for(const d of drops){const bob=Math.sin(worldTime*4+d.phase)*3;ctx.fillStyle=d.type==='crystal'?'#a5eff0':d.type==='potion'?'#e99aa7':'#a8d58a';ctx.fillRect(Math.round(d.x-cam.x)-4,Math.round(d.y-cam.y)-4+bob,8,8);ctx.fillStyle='#fff6';ctx.fillRect(Math.round(d.x-cam.x)-1,Math.round(d.y-cam.y)-5+bob,2,3)}
- for(const n of npcs){if(n.role==='chest')drawTreasureChest(n.x,n.y,!!game.flags['chest'+n.index]);else if(n.role==='shrine')drawStarShrine(n.x,n.y,!!game.flags['shrine'+n.index]);else if(n.role==='lore')drawLoreStone(n.x,n.y);else actor(n.x,n.y,n.color,'npc',n.name)}
- if(game.flags.arielle&&player.region!==4)actor(companion.x,companion.y,'#8bd9e7','npc','Arielle');
+ for(const n of npcs){if(n.role==='chest')drawTreasureChest(n.x,n.y,!!game.flags['chest'+n.index]);else if(n.role==='shrine')drawStarShrine(n.x,n.y,!!game.flags['shrine'+n.index]);else if(n.role==='lore')drawLoreStone(n.x,n.y);else if(n.role==='vaultGate'||n.role==='vaultExit')drawVaultPortal(n.x,n.y,true);else if(n.role==='vaultChest')drawTreasureChest(n.x,n.y,!!game.flags.vaultCache);else drawPixelActor(n.x,n.y,'npc',n.color,n.name)}
+ if(game.flags.arielle&&player.region!==4)drawPixelActor(companion.x,companion.y,'npc','#8bd9e7','Arielle');
  for(const shot of hostileShots){const sx=shot.x-cam.x,sy=shot.y-cam.y;ctx.fillStyle='#f5b1db';ctx.fillRect(sx-4,sy-4,8,8);ctx.fillStyle='#fff';ctx.fillRect(sx-1,sy-1,2,2)}
- for(const e of enemies){actor(e.x,e.y,e.color||'#9b8bb7',e.boss?'boss':e.kind);const sx=e.x-cam.x,sy=e.y-cam.y;rounded(sx-19,sy-35,38,5,1,'#1a2639');rounded(sx-19,sy-35,38*e.hp/e.maxHp,5,1,e.boss?'#e08c9b':'#83c18d')}
- actor(player.x,player.y,invulnerable>0?'#c8e8ff':'#6d91c8','player');
+ for(const e of enemies){drawPixelActor(e.x,e.y,e.boss?'boss':e.kind,e.color||'#9b8bb7');const sx=e.x-cam.x,sy=e.y-cam.y;if(e.boss&&e.windup>0){const len=Math.hypot(e.windupDirX||0,e.windupDirY||0)||1;ctx.save();ctx.strokeStyle='#f4a6d8';ctx.globalAlpha=.35+.45*Math.sin(worldTime*24);ctx.lineWidth=3;ctx.setLineDash([7,5]);ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+(e.windupDirX/len)*Math.min(vw,340),sy+(e.windupDirY/len)*Math.min(vw,340));ctx.stroke();ctx.restore()}rounded(sx-19,sy-35,38,5,1,'#1a2639');rounded(sx-19,sy-35,38*e.hp/e.maxHp,5,1,e.boss?'#e08c9b':'#83c18d')}
+ drawPixelActor(player.x,player.y,'player',invulnerable>0?'#c8e8ff':'#6d91c8');
  for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.color;ctx.lineWidth=p.kind==='burst'?4:2;ctx.beginPath();ctx.arc(p.x-cam.x,p.y-cam.y,p.r||8,0,Math.PI*2);ctx.stroke()}ctx.globalAlpha=1;
  for(const f of floating){ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle=f.red?'#ffb0aa':'#f6df9e';ctx.fillText(f.text,f.x-cam.x,f.y-cam.y)}
  ctx.restore();
