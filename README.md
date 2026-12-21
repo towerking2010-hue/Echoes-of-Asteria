@@ -1,11 +1,11 @@
 # Echoes of Asteria
 
-An offline-first, landscape 2D top-down action RPG for Android. The game is implemented with HTML Canvas and JavaScript, packaged with Capacitor, and includes procedural pixel-style art, touch controls, local saves, and an Android debug-build workflow.
+An offline-first, landscape 2D top-down action RPG for Android. The playable source bundle is attached in the project conversation as `echoes-of-asteria-source.zip`.
 
-## Source bundle
+## Get the source
 
-The complete project source is provided in `echoes-of-asteria-source.zip`. Download it from the repository, extract it, then run `npm install` and `npm test`. Android build instructions are included in the archive's README.
+Download the ZIP from the ChatGPT conversation, extract it, and copy its contents into this repository (or upload the extracted files through GitHub). Then run `npm install` and `npm test`.
 
 ## Current verification
 
-The source bundle passed JavaScript syntax validation and 5 Node smoke tests in the development environment. Android packaging and physical-device gameplay still require a successful GitHub Actions build and device testing; do not treat this as a store-ready signed release.
+The source bundle passed JavaScript syntax validation and 5 Node smoke tests in the development environment. Android packaging and physical-device gameplay still require a successful GitHub Actions build and device testing. This is not yet a signed store release.
