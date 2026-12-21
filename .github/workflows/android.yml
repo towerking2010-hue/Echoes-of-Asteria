@@ -1,7 +1,7 @@
 name: Android APK
 on:
   push:
-    branches: [main]
+    branches: [main, redesign/gba-connected-world]
   pull_request:
     branches: [main]
   workflow_dispatch:
