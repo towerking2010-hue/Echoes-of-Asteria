@@ -55,3 +55,18 @@ Last updated: 2026-12-21
 ## Release discipline
 
 Do not merge the draft PR or replace the existing main-branch build until the full release gates pass. A successful build is not evidence that the complete game is finished.
+
+## Visual refinement — 2026-12-21
+
+- Reworked player and creature pixel silhouettes with layered palettes, directional face details, clearer gear, and two-frame foot animation.
+- Added a subtle boss aura and directional attack arc without changing combat state or collision behavior.
+- Normalized sprite frame widths before drawing for consistent handheld-scale rendering.
+- Added five region-specific animated landmark compositions: Dawn Village fountain and lantern, Whispering Woods elder tree, Crystal Caverns geode, Forgotten Kingdom arch, and Astral Sanctuary star gate.
+- Added integrity coverage for the refined sprite renderer and regional landmark set.
+- The last fully completed baseline CI run (#81, commit `75447bb`) succeeded. The newer art commits still need their own completed CI run.
+
+## Release gate (still open)
+
+- The current workflow produces a **debug APK**, not a signed store/release package.
+- CI and browser smoke do not replace a real install/play session on a physical Android device.
+- Remaining release work: complete the full story and dungeon content pass, validate all five regions and the ending in a continuous playthrough, check touch controls/audio/performance on a Galaxy A31-class device, and publish a fresh APK only after those checks.
