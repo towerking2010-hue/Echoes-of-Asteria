@@ -189,3 +189,15 @@ test('five regions have distinct animated pixel landmarks in the world renderer'
   assert.match(game, /const orbit=worldTime\*1\.1/);
   assert.match(game, /ctx\.globalAlpha=\.35\+\.22\*Math\.sin\(worldTime\*2\.2\)/);
 });
+
+test('five optional Star Memories are unique, saved collectibles with lore and XP rewards', () => {
+  for (const flag of ['lore0:false','lore1:false','lore2:false','lore3:false','lore4:false']) {
+    assert.ok(game.includes(flag), 'missing Star Memory save flag ' + flag);
+  }
+  assert.match(game, /const loreSpots=\[/);
+  assert.match(game, /case'lore'/);
+  assert.match(game, /player\.xp\+=30/);
+  assert.match(game, /function drawLoreStone\(x,y\)/);
+  assert.match(game, /n\.role==='lore'\)drawLoreStone/);
+  assert.match(game, /The Hollow King was once its guardian/);
+});
