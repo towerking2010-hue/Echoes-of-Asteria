@@ -86,3 +86,10 @@ test('world map menu presents a connected route chart rather than a region-only 
   assert.match(game, /stroke-dasharray/);
   assert.match(game, /New passages open as the story echoes are restored/);
 });
+
+test('original region-based ambient soundtrack is optional and respects saved settings', () => {
+  for (const marker of ['function musicUpdate(dt)', 'const scales=[[392,440,523,587,659,587,523,440]', 'game.settings.music', "id=\"musicSetting\"", "musicUpdate(dt)"]) {
+    assert.ok(game.includes(marker), 'missing ambient music behavior: ' + marker);
+  }
+  assert.match(game, /settings:\{sound:true,music:true,showHints:true,screenShake:true\}/);
+});
