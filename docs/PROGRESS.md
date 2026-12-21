@@ -1,6 +1,6 @@
 # Echoes of Asteria — Production Progress
 
-Last updated: 2026-12-21
+Last updated: 2026-12-21 (latest CI verification recorded)
 
 ## Current development target
 
@@ -28,8 +28,8 @@ Last updated: 2026-12-21
 ## Validation status
 
 - Earlier redesign commits passed the repository test suite, Chromium startup/canvas smoke test, and Android debug packaging.
-- Current head `d9e11ad1ff933274a2ed36735cf567bdffd089d6` passed GitHub Actions run `50751235621` on 2026-12-21: repository tests, Chromium browser runtime smoke, Capacitor Android sync, landscape orientation lock, Android debug APK build, and artifact uploads all succeeded.
-- The run published `echoes-of-asteria-android-debug` (artifact ID `17415314663`) and `asteria-redesign-previews` (artifact ID `17415778596`). These are CI artifacts; the APK is a debug build, not a signed release package.
+- Current branch head `f373b616be009ab9b9863012aebb21f47c6e5aa9` passed GitHub Actions run `50751247880` on 2026-12-21. All workflow steps succeeded: repository tests, Chromium browser runtime smoke, Capacitor Android sync, landscape orientation lock, Android debug APK build, and both artifact uploads.
+- The verified run published `echoes-of-asteria-android-debug` (artifact ID `17415329714`, 3,393,646 bytes) and `asteria-redesign-previews` (artifact ID `17415958045`, 422,505 bytes). These are CI artifacts; the APK is a debug build, not a signed release package.
 - Chromium testing is not physical Android testing. No Galaxy A31 device QA has been completed for this redesign.
 
 ## Still required before calling the game finished
