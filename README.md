@@ -6,6 +6,8 @@ An offline-first, landscape Android action RPG. Explore five regions, meet the p
 
 - Five explorable regions: Dawn Village, Whispering Woods, Crystal Caverns, Forgotten Kingdom and Astral Sanctuary.
 - Story dialogue, Elder Rowan, Arielle, a village smith, herbalist and supporting NPCs.
+- Optional side quest **A Little Light**: help Nia rebuild her family's star lantern by gathering crystals and moonleaf; earn gold, potions and Ether.
+- Live main-quest tracker for guardian defeat requirements in the woods, caverns and kingdom.
 - Arielle joins the journey and follows the player after the village introduction.
 - Touch joystick, tap-to-move, attack, dodge, Echo Burst and potion controls.
 - Enemy pursuit and contact damage, boss phases, drops, gold, XP, leveling and respawn.
@@ -21,7 +23,7 @@ Serve the `www` directory over localhost or HTTPS (service workers do not run fr
 
 ## Build Android debug APK
 
-The GitHub Actions workflow builds the APK on every push to `main`.
+The GitHub Actions workflow builds the APK directly from committed source files on pushes to `main`; no source ZIP upload is required.
 
 - Open the repository's **Actions** tab.
 - Open the latest **Android APK** run.
