@@ -25,8 +25,11 @@ Last updated: 2026-12-21 (latest CI verification recorded)
 - Android lifecycle handling now saves on app background/page hide and clears held movement/attack inputs to prevent stuck controls after returning to the game.
 - Player pixel actor now has direction-specific facing poses and alternating walk frames; slime and wisp idle bobbing adds motion to the overworld. This is a first animation pass, not the final authored sprite-sheet set.
 - Five optional Ancient Star Shrines are now placed along the five regions' main routes. Each can be awakened once for +8 maximum HP, a full heal, +1 Ether, XP and a persistent checkpoint; repeat visits give a story response without duplicating rewards. Automated integrity coverage was added.
+- Pause menu now includes Equipment and Spirit Bonds journals, showing blade/guard upgrade ranks and combat stats, companion/echo restoration, boss resolution, and shrine discovery count.
 
 ## Validation status
+
+- Star Shrine, Equipment and Spirit Bonds changes have new automated tests. Their GitHub Actions runs are queued/in progress; these additions are not yet CI-verified.
 
 - Shrine/checkpoint implementation and regression coverage are committed after the last fully verified CI snapshot. Their new commit has not yet been covered by a successful workflow run; do not treat the previous CI result as validation of these changes.
 
@@ -42,7 +45,7 @@ Last updated: 2026-12-21 (latest CI verification recorded)
 3. Build the genuinely connected continent, dungeons, interiors, shortcuts, secrets and optional exploration content; the five Star Shrines are the first optional exploration/checkpoint layer, not a substitute for dungeons.
 4. Complete and balance real-time combat, spirit trials, bosses, progression, quests, items, equipment and companion abilities; the Hollow King now has a readable wind-up and escalated second phase.
 5. Finish all story content, dialogue, character moments, and a fuller original music and sound-design pass; the first regional ambient score is now in place.
-6. Complete the full UI set: bag, equipment, quest journal, discovered-area map, spirit bonds, settings, save management and battle screens.
+6. Complete the full UI set: bag, equipment, quest journal, discovered-area map, spirit bonds, settings, save management and battle screens; equipment and bond journals now have first functional screens, while dedicated battle presentation and broader UI polish remain.
 7. Add accessibility options, localization readiness, performance profiling and save migration coverage.
 8. Test on physical Android devices including the Galaxy A31; fix touch, aspect-ratio, lifecycle, offline and performance issues. App-background saving and stuck-input recovery have initial automated coverage, but still need device verification.
 9. Produce and verify the final Android release package. Debug APKs are test builds, not final signed releases.
