@@ -398,7 +398,6 @@ function drawRegionLandmarks(){
   });
  }
 }
-}
 function drawPixelActor(x,y,kind,color,label){
  const sx=Math.round(x-cam.x),sy=Math.round(y-cam.y),step=3;
  ctx.fillStyle='#17253688';ctx.fillRect(sx-13,sy+8,26,6);
