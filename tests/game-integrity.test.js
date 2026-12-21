@@ -63,6 +63,8 @@ test('GBA visual pass and handheld UI theme are loaded', () => {
   assert.ok(game.includes('function pixelTile('));
   assert.ok(game.includes('function drawPixelActor('));
   assert.ok(game.includes('function drawWorld()'));
+  assert.equal((game.match(/function drawWorld\(\)/g)||[]).length, 1, 'only one active world renderer may exist');
+  assert.match(game, /if\(!game\.dungeon\)drawRegionLandmarks\(\)/);
   assert.match(html, /redesign\.css/);
   assert.match(css, /image-rendering:pixelated/);
   assert.match(css, /#controls/);
