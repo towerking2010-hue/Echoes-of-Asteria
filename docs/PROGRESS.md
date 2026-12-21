@@ -79,3 +79,4 @@ Do not merge the draft PR or replace the existing main-branch build until the fu
 
 - The refined layered sprite renderer is now wired into the live gameplay draw loop for the player, NPCs, companion and enemies (the earlier renderer had been defined but not yet activated). Directional poses, walk frames, boss aura and attack arc now affect the actual game view.
 - Starfall Vault floors now include luminous rune inlays, and the Forgotten Kingdom's outdoor landmark is hidden while inside the dungeon.
+- The Vault Sentinel now uses the game's telegraphed ranged-boss behavior, a boss-scale sprite and health bar, while keeping a distinct defeat/reward path from the Hollow King.
