@@ -216,3 +216,11 @@ test('Starfall Vault is a persistent optional dungeon with a return portal, sent
   assert.match(game, /function respawn\(\)\{game\.dungeon=false;game\.dungeonReturn=null/);
   assert.match(game, /game\.dungeonReturn=s\.dungeonReturn\|\|null/);
 });
+
+test('smith upgrades persist and weapon damage is not double-counted', () => {
+  assert.match(game, /player\.attack\+=6;hud\(\);save\(true\)/);
+  assert.match(game, /player\.defense\+=3;hud\(\);save\(true\)/);
+  assert.match(game, /let dmg=player\.attack;/);
+  assert.doesNotMatch(game, /let dmg=player\.attack\+\(game\.upgrades\.weapon\*6\)/);
+  assert.match(game, /The Starfall Vault · Optional/);
+});
