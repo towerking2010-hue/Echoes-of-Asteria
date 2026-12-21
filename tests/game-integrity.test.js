@@ -93,3 +93,11 @@ test('original region-based ambient soundtrack is optional and respects saved se
   }
   assert.match(game, /settings:\{sound:true,music:true,showHints:true,screenShake:true\}/);
 });
+
+test('Hollow King telegraphs aimed shots and escalates into a phase-two spread', () => {
+  assert.match(game, /e\.windup=\.48/);
+  assert.match(game, /e\.windupDirX=/);
+  assert.match(game, /angles=e\.phase===2\?\[-\.2,0,\.2\]:\[0\]/);
+  assert.match(game, /if\(e\.boss&&e\.windup>0\)/);
+  assert.match(game, /const tangentX=-dy,tangentY=dx;dx=tangentX\*\.55\+dx\*\.45;dy=tangentY\*\.55\+dy\*\.45/);
+});
