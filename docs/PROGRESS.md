@@ -71,3 +71,8 @@ Do not merge the draft PR or replace the existing main-branch build until the fu
 - CI and browser smoke do not replace a real install/play session on a physical Android device.
 - Remaining release work: complete the full story and dungeon content pass, validate all five regions and the ending in a continuous playthrough, check touch controls/audio/performance on a Galaxy A31-class device, and publish a fresh APK only after those checks.
 - Added five optional, region-specific Star Memories as persistent lore collectibles. Each has a unique two-part story fragment, a small XP reward, a dedicated pixel-stone landmark, and a repeat-visit response; regression coverage checks the save flags, reward, dialogue and renderer.
+
+- Added the optional **Starfall Vault** beneath the Forgotten Kingdom: a separate room-based dungeon map with connected chambers, a return portal, five encounters, a persistent elite sentinel, and a one-time reliquary reward. The reward includes 250 gold, five crystals, two Ether and three potions.
+- Dungeon location/return point persists across saves; defeat safely returns the player to the overworld checkpoint.
+- Added the Vault to the Quest Journal and corrected smith weapon upgrades so the +6 attack bonus is not counted twice. Smith purchases now refresh and autosave.
+- Added regression coverage for the dungeon state, encounters, return route, rewards, quest entry and equipment damage calculation. Latest CI is pending for these commits.
