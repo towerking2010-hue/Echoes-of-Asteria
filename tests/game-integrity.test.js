@@ -79,3 +79,10 @@ test('hybrid combat includes turn-based spirit trials sharing player resources',
   }
   assert.match(game, /else if\(target\.id==='life'\|\|target\.id==='dreams'\|\|target\.id==='memory'\)\{beginSpiritTrial\(target\.id\)\}/);
 });
+
+test('world map menu presents a connected route chart rather than a region-only list', () => {
+  assert.match(game, /ASTERIA · EXPLORER\\'S CHART/);
+  assert.match(game, /world-map-frame/);
+  assert.match(game, /stroke-dasharray/);
+  assert.match(game, /New passages open as the story echoes are restored/);
+});
