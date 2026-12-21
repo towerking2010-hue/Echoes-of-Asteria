@@ -1,5 +1,5 @@
-const CACHE_NAME = 'asteria-shell-v2';
-const APP_SHELL = ['./', './index.html', './game.js', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'asteria-shell-v3';
+const APP_SHELL = ['./', './index.html', './game.js', './redesign.css', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
