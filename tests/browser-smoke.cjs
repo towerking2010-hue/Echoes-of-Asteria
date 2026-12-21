@@ -48,7 +48,7 @@ const server = http.createServer((req,res)=>{
     const vaultPage=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:1,isMobile:true,hasTouch:true});
     const vaultErrors=[];vaultPage.on('pageerror',e=>vaultErrors.push(e.message));
     const vaultSave={version:2,player:{x:15*32,y:25*32,region:3,hp:160,maxHp:160,level:4,xp:0,gold:250,attack:26,defense:3,facing:'down'},flags:{rowan:true,arielle:true,life:true,dreams:true,memory:true},inventory:{potion:3,herb:2,crystal:5,moonleaf:3,ether:2},equipment:{weapon:0,armor:0},upgrades:{weapon:0,armor:0},kills:{forest:3,cave:4,ruin:5},settings:{sound:false,music:false,showHints:false,screenShake:false},playTime:120,checkpoint:{region:3,x:15*32,y:25*32},dungeon:false,dungeonReturn:null};
-    await vaultPage.addInitScript(save=>localStorage.setItem('asteria-save-v2',JSON.stringify(save)),vaultSave);
+    await vaultPage.addInitScript(save=>{if(!localStorage.getItem('asteria-save-v2'))localStorage.setItem('asteria-save-v2',JSON.stringify(save))},vaultSave);
     await vaultPage.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
     await vaultPage.getByRole('button',{name:'Continue Journey'}).click();
     await vaultPage.locator('#interact').click();
