@@ -204,6 +204,7 @@ test('five optional Star Memories are unique, saved collectibles with lore and X
 
 test('Starfall Vault is a persistent optional dungeon with a return portal, sentinel and one-time reliquary', () => {
   assert.match(game, /dungeon:false,dungeonReturn:null/);
+  assert.match(game, /vaultCleared:false,vaultCache:false/);
   assert.match(game, /if\(game\.dungeon\)\{for\(let y=0;y<MAP_H;y\+\+\)/);
   assert.match(game, /role:'vaultGate'/);
   assert.match(game, /role:'vaultExit'/);
