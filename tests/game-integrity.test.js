@@ -130,3 +130,13 @@ test('five optional Star Shrines provide permanent vitality, Ether and checkpoin
   assert.match(game, /player\.maxHp\+=8;player\.hp=player\.maxHp;game\.inventory\.ether\+\+/);
   assert.match(game, /game\.checkpoints?=\{region:player\.region,x:player\.x,y:player\.y\}/);
 });
+
+test('pause menu exposes equipment and spirit bond progression journals', () => {
+  assert.match(game, /data-tab="equipment"/);
+  assert.match(game, /data-tab="bonds"/);
+  assert.match(game, /if\(tab==='equipment'\)/);
+  assert.match(game, /if\(tab==='bonds'\)/);
+  for (const label of ['Wayfarer Blade', 'Starwoven Guard', 'Life Echo', 'Dreams Echo', 'Memory Echo', 'Ancient Star Shrines']) {
+    assert.ok(game.includes(label), 'missing progression entry ' + label);
+  }
+});
