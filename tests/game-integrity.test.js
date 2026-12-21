@@ -201,3 +201,18 @@ test('five optional Star Memories are unique, saved collectibles with lore and X
   assert.match(game, /n\.role==='lore'\)drawLoreStone/);
   assert.match(game, /The Hollow King was once its guardian/);
 });
+
+test('Starfall Vault is a persistent optional dungeon with a return portal, sentinel and one-time reliquary', () => {
+  assert.match(game, /dungeon:false,dungeonReturn:null/);
+  assert.match(game, /if\(game\.dungeon\)\{for\(let y=0;y<MAP_H;y\+\+\)/);
+  assert.match(game, /role:'vaultGate'/);
+  assert.match(game, /role:'vaultExit'/);
+  assert.match(game, /role:'vaultChest'/);
+  assert.match(game, /vaultSentinel:true/);
+  assert.match(game, /game\.flags\.vaultCleared=true/);
+  assert.match(game, /game\.flags\.vaultCache=true/);
+  assert.match(game, /Entered the Starfall Vault/);
+  assert.match(game, /Returned to the Forgotten Kingdom/);
+  assert.match(game, /function respawn\(\)\{game\.dungeon=false;game\.dungeonReturn=null/);
+  assert.match(game, /game\.dungeonReturn=s\.dungeonReturn\|\|null/);
+});
