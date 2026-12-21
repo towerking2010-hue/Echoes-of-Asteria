@@ -178,3 +178,14 @@ test('refined pixel-art actors use normalized frames, layered palettes and anima
   assert.match(game, /ctx\.arc\(sx\+f\.x\*17,sy-9\+f\.y\*17,10/);
   assert.match(game, /if\(kind==='player'&&walkFrame&&index===13\)/);
 });
+
+test('five regions have distinct animated pixel landmarks in the world renderer', () => {
+  assert.match(game, /function drawRegionLandmarks\(\)/);
+  assert.match(game, /drawRegionLandmarks\(\);/);
+  for (const marker of ["kind==='village'", "kind==='forest'", "kind==='cave'", "kind==='ruins'"]) {
+    assert.ok(game.includes(marker), 'missing regional landmark ' + marker);
+  }
+  assert.match(game, /ctx\.ellipse\(x\+41,y\+47,34,40/);
+  assert.match(game, /const orbit=worldTime\*1\.1/);
+  assert.match(game, /ctx\.globalAlpha=\.35\+\.22\*Math\.sin\(worldTime\*2\.2\)/);
+});
