@@ -56,3 +56,19 @@ test('world renderer uses the declared TILE constant for camera bounds and movem
   assert.match(game, /cam\.x=clamp\(player\.x-vw\/2,0,MAP_W\*TILE-vw\)/);
   assert.match(game, /cam\.y=clamp\(player\.y-vh\/2,0,MAP_H\*TILE-vh\)/);
 });
+
+test('GBA visual pass and handheld UI theme are loaded', () => {
+  const css = fs.readFileSync('www/redesign.css', 'utf8');
+  assert.ok(game.includes('GBA-style visual pass'));
+  assert.ok(game.includes('function pixelTile('));
+  assert.ok(game.includes('function drawPixelActor('));
+  assert.ok(game.includes('function drawWorld()'));
+  assert.match(html, /redesign\.css/);
+  assert.match(css, /image-rendering:pixelated/);
+  assert.match(css, /#controls/);
+});
+test('pixel map story routes are carved open and village river is blocked', () => {
+  assert.match(game, /Carve readable authored route corridors/);
+  assert.match(game, /x>=50&&x<=53&&y>=6&&y<=27/);
+  assert.match(game, /y>=33&&y<=35&&x>3&&x<60/);
+});
