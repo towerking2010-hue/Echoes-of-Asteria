@@ -23,6 +23,7 @@ Last updated: 2026-12-21
 - Original synthesized ambient score with five region-specific musical palettes, a saved music toggle, and mobile audio-context unlock from the Begin/Continue gesture.
 - Hollow King combat now shows an aimed attack telegraph before firing; its second phase fires a three-projectile spread and uses corrected, normalized orbit movement.
 - Android lifecycle handling now saves on app background/page hide and clears held movement/attack inputs to prevent stuck controls after returning to the game.
+- Player pixel actor now has direction-specific facing poses and alternating walk frames; slime and wisp idle bobbing adds motion to the overworld. This is a first animation pass, not the final authored sprite-sheet set.
 
 ## Validation status
 
@@ -33,7 +34,7 @@ Last updated: 2026-12-21
 ## Still required before calling the game finished
 
 1. Replace code-drawn placeholder scenery with a consistent, handcrafted tileset and authored maps for every region and sub-area.
-2. Produce complete player, NPC, companion, enemy and boss sprite sheets with directional walk/idle/attack/hurt/cast animations.
+2. Produce complete player, NPC, companion, enemy and boss sprite sheets with directional walk/idle/attack/hurt/cast animations; player facing/walk frames and creature idle motion have an initial procedural pass.
 3. Build the genuinely connected continent, dungeons, interiors, shortcuts, secrets and optional exploration content.
 4. Complete and balance real-time combat, spirit trials, bosses, progression, quests, items, equipment and companion abilities; the Hollow King now has a readable wind-up and escalated second phase.
 5. Finish all story content, dialogue, character moments, and a fuller original music and sound-design pass; the first regional ambient score is now in place.
