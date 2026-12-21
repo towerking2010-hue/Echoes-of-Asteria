@@ -17,7 +17,7 @@ const quests=[
 {id:'ending',title:'Asteria Remembers',desc:'The seven spirits have returned.',goal:1},{id:'niaLantern',title:'A Little Light',desc:'Help Nia craft a star lantern: bring 3 crystal shards and 2 moonleaf.',goal:1}
 ];
 const fresh=()=>({version:2,player:{x:25*TILE,y:26*TILE,hp:120,maxHp:120,level:1,xp:0,gold:0,attack:14,defense:0,region:0,facing:'down'},inventory:{potion:3,herb:0,crystal:0,moonleaf:0,ether:0},equipment:{weapon:0,armor:0},upgrades:{weapon:0,armor:0},flags:{rowan:false,arielle:false,life:false,dreams:false,memory:false,boss:false,ending:false,niaStarted:false,niaLantern:false},kills:{forest:0,cave:0,ruin:0},settings:{sound:true,showHints:true,screenShake:true},playTime:0,checkpoint:{region:0,x:25*TILE,y:26*TILE}});
-let game=fresh(),player=game.player,cam={x:0,y:0},enemies=[],npcs=[],drops=[],hostileShots=[],particles=[],floating=[],keys={},stick={x:0,y:0},last=0,saveClock=0,menu=null,dialogue=null,toastTimer=0,shake=0,attackTimer=0,dodgeTimer=0,invulnerable=0,attackHeld=false,joystickId=null,joyCenter={x:0,y:0},tapTarget=null,worldTime=0,gameStarted=false,companion={x:0,y:0};
+let game=fresh(),player=game.player,cam={x:0,y:0},enemies=[],npcs=[],drops=[],hostileShots=[],particles=[],floating=[],keys={},stick={x:0,y:0},last=0,saveClock=0,menu=null,dialogue=null,toastTimer=0,shake=0,attackTimer=0,dodgeTimer=0,invulnerable=0,attackHeld=false,trial=null,joystickId=null,joyCenter={x:0,y:0},tapTarget=null,worldTime=0,gameStarted=false,companion={x:0,y:0};
 let vw=innerWidth,vh=innerHeight,dpr=1;
 function resize(){vw=innerWidth;vh=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);canvas.style.width=vw+'px';canvas.style.height=vh+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener('resize',resize);resize();
@@ -72,7 +72,12 @@ else if(!game.flags.niaStarted){game.flags.niaStarted=true;say('Little Nia',['Th
 else if(game.inventory.crystal<3||game.inventory.moonleaf<2){say('Little Nia',['I still need three crystal shards and two moonleaf. The caverns sparkle with crystals, and the woods are full of moonleaf.','I know it is a long journey. I will keep the candle in my window until you return.'])}
 else{game.inventory.crystal-=3;game.inventory.moonleaf-=2;game.inventory.ether++;game.inventory.potion+=2;player.gold+=100;game.flags.niaLantern=true;say('Little Nia',['You brought them! The lantern is brighter than I remembered.','Look—the first little star is shining above the rooftops! Please take these supplies. You will need them on the road.'],()=>{hud();save();notify('Side quest complete · +100 gold · +2 potions · +1 Ether')});hud()}
 break;
-case'echo':if(target.id==='life'&&player.region===1&&game.kills.forest<3){say('The Spirit of Life',['The forest guardians still cling to the fading light. Defeat at least three of them, then return to me.'])}else if(target.id==='dreams'&&game.kills.cave<4){say('The Spirit of Dreams',['The crystal guardians must be quieted. Defeat at least four creatures in the caverns, then return.'])}else if(target.id==='memory'&&game.kills.ruin<5){say('The Spirit of Memory',['The old kingdom is still guarded. Defeat at least five of its sentinels, then I can restore the echo.'])}else if(target.id==='life'&&player.region===1){game.flags.life=true;game.inventory.ether++;game.inventory.moonleaf+=2;game.player.xp+=120;finishEcho('Life',['The Spirit of Life: Every seed remembers the shape of the sun.','The first echo returns. The forest breathes again.'])}else if(target.id==='dreams'){game.flags.dreams=true;game.inventory.ether++;game.inventory.crystal+=2;player.xp+=160;finishEcho('Dreams',['The Spirit of Dreams: Every hope is a star not yet born.','The second echo returns. The crystal song rises.'])}else if(target.id==='memory'){game.flags.memory=true;game.inventory.ether++;game.inventory.crystal+=3;player.xp+=200;finishEcho('Memory',['The Spirit of Memory: What is loved is never truly lost.','The third echo returns. The forgotten road opens to the sky.'])}break;
+case'echo':
+if(target.id==='life'&&player.region===1&&game.kills.forest<3){say('The Spirit of Life',['The forest guardians still cling to the fading light. Defeat at least three of them, then return to me.'])}
+else if(target.id==='dreams'&&game.kills.cave<4){say('The Spirit of Dreams',['The crystal guardians must be quieted. Defeat at least four creatures in the caverns, then return.'])}
+else if(target.id==='memory'&&game.kills.ruin<5){say('The Spirit of Memory',['The old kingdom is still guarded. Defeat at least five of its sentinels, then I can restore the echo.'])}
+else if(target.id==='life'||target.id==='dreams'||target.id==='memory'){beginSpiritTrial(target.id)}
+break;
 case'ending':if(!isComplete('ending')){game.flags.ending=true;say('Arielle — The Last Memory',['The seven spirits are home. I remember now. I was the keeper of the first star, and I forgot myself so the world could survive.','You gave me back my name. Thank you, Wanderer. When the night comes, look up. I will always be there.','THE END — Asteria remembers.'],()=>{hud();save()})}else say('Arielle',['The stars are not so lonely anymore.']);break;
 }}
 function finishEcho(name,lines){say('Echo Restored: '+name,lines,()=>{player.region<3?notify('The next path is open'):notify('The Astral Sanctuary awaits');hud();save();spawnWorld()});hud();levelUp()}
@@ -112,6 +117,47 @@ boss:['......1111......','.....122221.....','....12222221....','...1222222221...
 };
 function actor(x,y,color,kind,label){const sx=x-cam.x,sy=y-cam.y;ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(sx,sy+9,13,5,0,0,7);ctx.fill();const pattern=pixelSprites[kind]||pixelSprites.npc;let palette;if(kind==='player')palette={1:'#20263b',2:'#527bb9',3:'#9bbfe8',4:'#f1c8a3',5:'#523d36',6:'#f1d58d'};else if(kind==='npc')palette={1:'#263148',2:color,3:'#d8e6d9',4:'#f1c8a3',5:'#55435b',6:'#f4d58a'};else if(kind==='slime')palette={1:'#1c3938',2:'#73a982',3:'#b9e1a7',4:'#eff6dc',5:'#243f47',6:'#e9f3b8'};else if(kind==='wisp')palette={1:'#25435c',2:'#61b9d2',3:'#c5f7f1',4:'#ffffff',5:'#315c86',6:'#a4e8f1'};else if(kind==='golem')palette={1:'#29344c',2:'#7185a9',3:'#bac9de',4:'#f4d58b',5:'#45536e',6:'#9fe0e7'};else if(kind==='wraith')palette={1:'#322941',2:'#92749d',3:'#d1a9d1',4:'#f4d58b',5:'#51405e',6:'#e8c8ec'};else if(kind==='knight')palette={1:'#302c3c',2:'#8b737f',3:'#c7a8a9',4:'#f0d1b0',5:'#544d62',6:'#f1d58d'};else palette={1:'#201d3b',2:'#8e536d',3:'#e0a0a8',4:'#fff0c8',5:'#48334f',6:'#f5d991'};const scale=kind==='boss'?3:2;const ox=sx-8*scale,oy=sy-30*scale;for(let yy=0;yy<pattern.length;yy++)for(let xx=0;xx<pattern[yy].length;xx++){const key=pattern[yy][xx];if(key!=='.'&&palette[key]){ctx.fillStyle=palette[key];ctx.fillRect(ox+xx*scale,oy+yy*scale,scale,scale)}}if(label){ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(label,sx,oy-5)}}
 function draw(){ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake=Math.max(0,shake-.5)}drawWorld();for(const d of drops){const bob=Math.sin(worldTime*4+d.phase)*3;ctx.fillStyle=d.type==='crystal'?'#9ceafa':d.type==='potion'?'#e48b9b':'#a7d58a';ctx.beginPath();ctx.arc(d.x-cam.x,d.y-cam.y+bob,7,0,7);ctx.fill();ctx.strokeStyle='#fff9';ctx.stroke()}for(const n of npcs)actor(n.x,n.y,n.color,'npc',n.name);if(game.flags.arielle&&player.region!==4)actor(companion.x,companion.y,'#8bd9e7','npc','Arielle');for(const shot of hostileShots){const sx=shot.x-cam.x,sy=shot.y-cam.y;ctx.fillStyle='#f3a6d8';ctx.shadowColor='#f3a6d8';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(sx,sy,7,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff2';ctx.beginPath();ctx.arc(sx,sy,11,0,Math.PI*2);ctx.stroke()}for(const e of enemies){actor(e.x,e.y,e.color||'#9b8bb7',e.boss?'boss':e.kind);const sx=e.x-cam.x,sy=e.y-cam.y;rounded(sx-19,sy-35,38,5,3,'#161a2c');rounded(sx-19,sy-35,38*e.hp/e.maxHp,5,3,e.boss?'#e0a1a1':'#d9757e');}actor(player.x,player.y,invulnerable>0?'#c8e8ff':'#6d91c8','player');const f=face();ctx.strokeStyle='#f4e5c5';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(player.x-cam.x+f.x*6,player.y-cam.y-4+f.y*6);ctx.lineTo(player.x-cam.x+f.x*25,player.y-cam.y-4+f.y*25);ctx.stroke();for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.color;ctx.lineWidth=p.kind==='burst'?5:3;ctx.beginPath();ctx.arc(p.x-cam.x,p.y-cam.y,p.r||8,0,7);ctx.stroke()}ctx.globalAlpha=1;for(const f of floating){ctx.fillStyle=f.red?'#ff9c9c':'#f6e1a4';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(f.text,f.x-cam.x,f.y-cam.y)}ctx.restore()}
+function beginSpiritTrial(id){
+ const names={life:'Spirit of Life',dreams:'Spirit of Dreams',memory:'Spirit of Memory'};
+ const subtitles={life:'The Verdant Guardian',dreams:'The Dreaming Wisp',memory:'The Last Sentinel'};
+ trial={id,name:names[id],title:subtitles[id],hp:player.hp,maxHp:player.maxHp,enemyHp:id==='memory'?245: id==='dreams'?205:175,enemyMax:id==='memory'?245:id==='dreams'?205:175,guard:false,turn:1,log:'The spirit tests your resolve. Choose your action.'};
+ menu='trial';$('menu').classList.add('open');renderSpiritTrial();
+}
+function renderSpiritTrial(){
+ if(!trial)return;
+ const p=$('panel'),t=trial;
+ p.innerHTML='<small>SPIRIT TRIAL · TURN '+t.turn+'</small><h2>'+t.name+'</h2><div class="item"><b>'+t.title+'</b><p class="muted">'+t.log+'</p></div>'+
+ '<div class="item"><div class="row"><b>Wanderer</b><span>'+player.hp+' / '+player.maxHp+' HP</span></div><div class="bar"><i style="width:'+Math.max(0,100*player.hp/player.maxHp)+'%"></i></div></div>'+
+ '<div class="item"><div class="row"><b>'+t.name+'</b><span>'+Math.max(0,t.enemyHp)+' / '+t.enemyMax+' Resolve</span></div><div class="bar"><i style="width:'+Math.max(0,100*t.enemyHp/t.enemyMax)+'%;background:#8bd2c0"></i></div></div>'+
+ '<div class="menu-grid"><button data-trial="strike">⚔ Strike</button><button data-trial="guard">🛡 Guard</button><button data-trial="technique">✦ Technique · Ether '+game.inventory.ether+'</button><button data-trial="item">✚ Potion · '+game.inventory.potion+'</button><button data-trial="bond">♡ Arielle Bond</button><button data-trial="leave">Retreat</button></div>';
+ p.querySelectorAll('[data-trial]').forEach(b=>b.onclick=()=>spiritTrialAction(b.dataset.trial));
+}
+function spiritTrialAction(action){
+ if(!trial)return;
+ const t=trial;let log='';
+ if(action==='leave'){trial=null;closeMenu();notify('You step away from the spirit trial.');return}
+ if(action==='strike'){const dmg=player.attack+12+player.level*2;t.enemyHp-=dmg;log='Your strike deals '+dmg+' resolve damage.';sound('sword')}
+ else if(action==='guard'){t.guard=true;log='You brace yourself. The next spirit attack will be reduced.'}
+ else if(action==='technique'){
+  if(game.inventory.ether<1){t.log='You need an Ether to use a spirit technique.';renderSpiritTrial();return}
+  game.inventory.ether--;const dmg=48+player.level*5;t.enemyHp-=dmg;log='Echo Technique releases '+dmg+' damage.';sound('echo')
+ }else if(action==='item'){
+  if(game.inventory.potion<1||player.hp>=player.maxHp){t.log=game.inventory.potion<1?'You have no potions.':'Your health is already full.';renderSpiritTrial();return}
+  game.inventory.potion--;const heal=Math.min(55,player.maxHp-player.hp);player.hp+=heal;log='You recover '+heal+' HP.';sound('heal')
+ }else if(action==='bond'){
+  if(!game.flags.arielle){t.log='Arielle must be travelling with you to use this bond.';renderSpiritTrial();return}
+  const dmg=34+player.level*3,heal=Math.min(18,player.maxHp-player.hp);t.enemyHp-=dmg;player.hp+=heal;log='Arielle lends her light: '+dmg+' damage and '+heal+' HP restored.';sound('echo')
+ }
+ if(t.enemyHp<=0){
+  const id=t.id,name=id==='life'?'Life':id==='dreams'?'Dreams':'Memory';
+  trial=null;closeMenu();game.flags[id]=true;game.inventory.ether++;if(id==='life')game.inventory.moonleaf+=2;if(id==='dreams')game.inventory.crystal+=2;if(id==='memory')game.inventory.crystal+=3;
+  player.xp+=id==='life'?120:id==='dreams'?160:200;levelUp();finishEcho(name,['The spirit bows as the echo returns to the world.','The '+name+' Echo is restored. A new path opens across Asteria.']);return;
+ }
+ const incoming=Math.max(3,(t.id==='memory'?25:t.id==='dreams'?21:17)-player.defense);
+ const damage=t.guard?Math.ceil(incoming*.35):incoming;t.guard=false;player.hp=Math.max(0,player.hp-damage);log+=' The spirit answers for '+damage+' damage.';t.log=log;t.turn++;
+ if(player.hp<=0){trial=null;closeMenu();respawn();notify('The trial ends. You awaken at your last sanctuary.');return}
+ renderSpiritTrial();hud();
+}
 function menuPage(tab){menu=tab;$('menu').classList.add('open');const p=$('panel'),inv=game.inventory;if(tab==='menu'){p.innerHTML='<small>PAUSED · ASTERIA</small><h2>Your Journey</h2><p>The world is waiting beyond this moment.</p><div class="menu-grid"><button data-tab="inventory">Inventory</button><button data-tab="quests">Quest Journal</button><button data-tab="map">World Map</button><button data-tab="settings">Settings</button><button data-tab="save">Save Journey</button><button data-tab="title">Return to Title</button></div><p><button id="resume">Resume Journey</button></p>'}
 if(tab==='inventory'){p.innerHTML='<small>YOUR BELONGINGS</small><h2>Inventory</h2><div class="inventory">'+[['Healing Potion',inv.potion],['Moonleaf',inv.moonleaf],['Crystal Shards',inv.crystal],['Ether',inv.ether],['Gold',player.gold],['Weapon power',player.attack],['Armor',player.defense]].map(x=>'<div class="item">'+x[0]+'<br><b>'+x[1]+'</b></div>').join('')+'</div><p>Potions restore 55 health. Moonleaf and crystals are used for crafting and upgrades.</p><p><button id="usePotion">Use potion</button><button data-tab="menu">Back</button></p>'}
 if(tab==='quests'){p.innerHTML='<small>FIELD NOTES</small><h2>Quest Journal</h2>'+quests.map((q,i)=>'<div class="item"><b>'+(q.id==='niaLantern'?(game.flags.niaLantern?'✓ ':game.flags.niaStarted?'✦ ':'○ '):(i<questIndex()?'✓ ':i===questIndex()?'✦ ':'○ '))+q.title+'</b><br><span class="muted">'+q.desc+'</span></div>').join('')+'<p><button data-tab="menu">Back</button></p>'}
