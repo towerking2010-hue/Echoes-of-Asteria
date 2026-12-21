@@ -81,3 +81,4 @@ Do not merge the draft PR or replace the existing main-branch build until the fu
 - Starfall Vault floors now include luminous rune inlays, and the Forgotten Kingdom's outdoor landmark is hidden while inside the dungeon.
 - The Vault Sentinel now uses the game's telegraphed ranged-boss behavior, a boss-scale sprite and health bar, while keeping a distinct defeat/reward path from the Hollow King.
 - Extended the Chromium browser smoke test to load a saved region-three journey, enter the Starfall Vault, verify the dungeon and return point were persisted, use the return portal, and confirm the save returns to the Forgotten Kingdom. A dedicated Vault screenshot is captured in CI.
+- Dungeon boundary movement is isolated from the overworld region transitions, so reaching an interior wall cannot accidentally warp the player into another region. Regression coverage protects both map edges.
