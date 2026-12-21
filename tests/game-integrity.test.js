@@ -31,3 +31,15 @@ test('world progression remains five regions with three echo gates and final bos
   }
   assert.match(game, /hp:950,maxHp:950/);
 });
+
+test('Nia side quest has start, resource gate, reward and saved completion state', () => {
+  for (const marker of ['niaStarted', 'niaLantern', 'Side quest added: A Little Light', 'player.gold+=100', 'game.inventory.ether++']) {
+    assert.ok(game.includes(marker), 'missing side-quest behavior: ' + marker);
+  }
+});
+
+test('main quest tracker reports guardian defeat progress', () => {
+  for (const marker of ['game.kills.forest+/3', 'game.kills.cave+/4', 'game.kills.ruin+/5']) {
+    assert.ok(game.includes(marker), 'missing objective progress: ' + marker);
+  }
+});
