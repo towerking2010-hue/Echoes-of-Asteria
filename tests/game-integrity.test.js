@@ -229,10 +229,13 @@ test('smith upgrades persist and weapon damage is not double-counted', () => {
 });
 
 test('refined animated pixel actors are actually used in the live world renderer', () => {
-  const draw = game.slice(game.indexOf('function draw(){'), game.indexOf('function beginSpiritTrial'));
+  const drawStart = game.lastIndexOf('function draw(){');
+  const draw = game.slice(drawStart, game.indexOf('function frame(', drawStart));
   assert.match(draw, /drawPixelActor\(player\.x,player\.y,'player'/);
   assert.match(draw, /drawPixelActor\(e\.x,e\.y,e\.boss\?'boss':e\.kind/);
   assert.match(draw, /drawPixelActor\(n\.x,n\.y,'npc'/);
+  assert.match(draw, /drawVaultPortal\(n\.x,n\.y,true\)/);
+  assert.match(draw, /if\(e\.boss&&e\.windup>0\)/);
   assert.match(game, /if\(game\.dungeon&&x%8===4&&y%7===3\)/);
   assert.match(game, /if\(!game\.dungeon\)drawRegionLandmarks\(\)/);
 });
