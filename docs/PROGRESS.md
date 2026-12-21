@@ -26,7 +26,7 @@ Last updated: 2026-12-21
 - Player pixel actor now has direction-specific facing poses and alternating walk frames; slime and wisp idle bobbing adds motion to the overworld. This is a first animation pass, not the final authored sprite-sheet set.
 - Five optional Ancient Star Shrines are now placed along the five regions' main routes. Each can be awakened once for +8 maximum HP, a full heal, +1 Ether, XP and a persistent checkpoint; repeat visits give a story response without duplicating rewards. Automated integrity coverage was added.
 - Pause menu now includes Equipment and Spirit Bonds journals, showing blade/guard upgrade ranks and combat stats, companion/echo restoration, boss resolution, and shrine discovery count.
-- Star Shrines have a distinct animated pixel landmark with a soft pulse and a different awakened state, rather than reusing the generic NPC sprite.\n- Added region-specific ambient motes, firefly-like glows, crystal dust, drifting ash and astral twinkles, plus a soft region-tinted lighting vignette; the effect is deterministic and uses no external assets.
+- Star Shrines have a distinct animated pixel landmark with a soft pulse and a different awakened state, rather than reusing the generic NPC sprite.\n- Added region-specific ambient motes, firefly-like glows, crystal dust, drifting ash and astral twinkles, plus a soft region-tinted lighting vignette; the effect is deterministic and uses no external assets.\n- Added five region-specific hidden treasure caches with unique supply bundles, gold and XP; each cache has a distinct pixel chest landmark and a persistent one-time reward flag.
 
 ## Validation status
 
@@ -41,7 +41,7 @@ Last updated: 2026-12-21
 
 ## Still required before calling the game finished
 
-1. Replace code-drawn placeholder scenery with a consistent, handcrafted tileset and authored maps for every region and sub-area; ambient atmosphere is now layered on top of the existing procedural tiles.
+1. Replace code-drawn placeholder scenery with a consistent, handcrafted tileset and authored maps for every region and sub-area; ambient atmosphere and hidden cache landmarks are now layered on top of the procedural maps.
 2. Produce complete player, NPC, companion, enemy and boss sprite sheets with directional walk/idle/attack/hurt/cast animations; player facing/walk frames and creature idle motion have an initial procedural pass.
 3. Build the genuinely connected continent, dungeons, interiors, shortcuts, secrets and optional exploration content; the five Star Shrines are the first optional exploration/checkpoint layer, not a substitute for dungeons.
 4. Complete and balance real-time combat, spirit trials, bosses, progression, quests, items, equipment and companion abilities; the Hollow King now has a readable wind-up and escalated second phase.
