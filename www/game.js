@@ -241,6 +241,8 @@ function drawWorld(){
   ctx.fillStyle=r.accent;ctx.font='900 11px ui-monospace,monospace';ctx.textAlign='center';
   ctx.fillText('NEXT →',gx-34,vh/2);
  }
+ // Reuse the hand-composed landmarks after the biome tile pass.
+ if(!game.dungeon)drawRegionLandmarks();
 }
 const pixelSprites={
 player:['................','......1111......','.....122221.....','....12222221....','....12244221....','....12244421....','.....122221.....','......1551......','.....155551.....','....13333331....','....13333331....','.....133331.....','.....1.11.1.....','.....1.11.1.....','....11...11.....','................'],
@@ -348,80 +350,6 @@ function pixelTile(sx,sy,kind,seed){
   ctx.fillStyle=p[2];ctx.fillRect(sx+2,sy+3,28,27);ctx.fillStyle=p[1];ctx.fillRect(sx+4,sy+4,24,5);ctx.fillStyle=p[3];ctx.fillRect(sx+6,sy+7,7,2);
  }
 }
-function drawWorld(){
- const r=region();ctx.fillStyle=r.dark;ctx.fillRect(0,0,vw,vh);
- cam.x=clamp(player.x-vw/2,0,MAP_W*TILE-vw);cam.y=clamp(player.y-vh/2,0,MAP_H*TILE-vh);
- const x0=Math.floor(cam.x/TILE),y0=Math.floor(cam.y/TILE),x1=Math.ceil((cam.x+vw)/TILE)+1,y1=Math.ceil((cam.y+vh)/TILE)+1;
- for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
-  const t=map[y]?.[x];if(!t)continue;const sx=Math.floor(x*TILE-cam.x),sy=Math.floor(y*TILE-cam.y);
-  let kind='grass';
-  if(r.kind==='cave'||r.kind==='ruins'||r.kind==='astral')kind='stone';
-  if(r.kind==='forest')kind='grass';
-  if(r.kind==='village'){
-   if((y>=33&&y<=35&&x>3&&x<60)||(x>=5&&x<=7&&y>5&&y<37))kind='water';
-   else if((y>=23&&y<=27&&x>5&&x<57)||(x>=26&&x<=29&&y>7&&y<38))kind='path';
-  }else if(r.kind==='forest'){
-   if((x%13===0&&y>3&&y<MAP_H-4)||(y===9||y===10)&&x>4&&x<20)kind='forest';
-   else if(y===25||x===26||y===26&&x>20&&x<55)kind='path';
-  }else if(r.kind==='cave'){
-   if((x%12===0&&y>3&&y<MAP_H-4))kind='stone';
-   if(y===25||x===26)kind='path';
-  }else if(r.kind==='ruins'){
-   if((x%10===0&&y>4&&y<MAP_H-4))kind='stone';
-   if(y===25||x===26)kind='path';
-  }else{
-   if(x%14===0&&y>4&&y<MAP_H-4)kind='stone';
-   if(y===25||x===26)kind='path';
-  }
-  if(t.blocked&&kind==='grass')kind=r.kind==='village'?'forest':'stone';
-  pixelTile(sx,sy,kind,x*73+y*193);
- }
- // Hand-composed village landmarks, painted as pixel clusters.
- if(r.kind==='village'){
-  const house=(tx,ty,wall,roof)=>{const x=tx*TILE-cam.x,y=ty*TILE-cam.y;
-   ctx.fillStyle='#27374a';ctx.fillRect(x+2,y+13,66,43);ctx.fillStyle=wall;ctx.fillRect(x+6,y+17,58,35);
-   ctx.fillStyle=roof;ctx.fillRect(x,y+5,70,18);ctx.fillStyle='#f0d99c';ctx.fillRect(x+5,y+7,60,3);
-   ctx.fillStyle='#795440';ctx.fillRect(x+29,y+32,13,20);ctx.fillStyle='#9ec3c1';ctx.fillRect(x+11,y+26,10,9);ctx.fillRect(x+49,y+26,10,9);
-   ctx.fillStyle='#fff0c6';ctx.fillRect(x+31,y+33,2,17);
-  };
-  house(8,9,'#d2b17c','#9b5d56');house(34,9,'#c7a77e','#617b8a');house(12,29,'#b9c18a','#9b6a50');
-  const sign=(tx,ty)=>{const x=tx*TILE-cam.x,y=ty*TILE-cam.y;ctx.fillStyle='#654a39';ctx.fillRect(x+14,y+12,4,19);ctx.fillStyle='#d9c28b';ctx.fillRect(x+5,y+5,24,12);ctx.fillStyle='#72523d';ctx.fillRect(x+8,y+8,18,2)};
-  sign(30,19);sign(39,17);
- }
- // Region landmarks: foreground props are drawn only on blocked terrain, so
- // they enrich the silhouette without covering walkable routes or actors.
- for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
-  if(!map[y]?.[x]?.blocked)continue;
-  const sx=Math.floor(x*TILE-cam.x),sy=Math.floor(y*TILE-cam.y);
-  if(sx<-36||sy<-44||sx>vw+36||sy>vh+44)continue;
-  const seed=Math.abs(Math.sin(x*91.7+y*37.3)*10000)%1;
-  if(r.kind==='village'||r.kind==='forest'){
-   if(seed>.16){
-    ctx.fillStyle='#172f2b88';ctx.fillRect(sx+8,sy+25,18,5);
-    ctx.fillStyle='#604b39';ctx.fillRect(sx+14,sy+15,5,17);
-    ctx.fillStyle=r.kind==='forest'?'#183f36':'#28523b';ctx.fillRect(sx+4,sy+5,25,17);
-    ctx.fillStyle=r.kind==='forest'?'#28634a':'#39734b';ctx.fillRect(sx+7,sy+1,20,18);
-    ctx.fillStyle='#79a66b';ctx.fillRect(sx+10,sy+5,7,5);
-    ctx.fillStyle='#a4bd78';ctx.fillRect(sx+18,sy+9,4,3);
-   }
-  }else if(r.kind==='cave'){
-   ctx.fillStyle='#27354e';ctx.fillRect(sx+5,sy+10,23,18);
-   ctx.fillStyle='#647e9c';ctx.fillRect(sx+8,sy+7,17,15);
-   ctx.fillStyle='#a3e5e8';ctx.fillRect(sx+13,sy+3,5,15);
-   ctx.fillStyle='#e1fbeb';ctx.fillRect(sx+14,sy+5,2,7);
-  }else if(r.kind==='ruins'){
-   ctx.fillStyle='#2e3044';ctx.fillRect(sx+5,sy+3,23,27);
-   ctx.fillStyle='#8c8290';ctx.fillRect(sx+8,sy+5,17,23);
-   ctx.fillStyle='#c2aeb0';ctx.fillRect(sx+6,sy+4,21,4);
-   ctx.fillStyle='#4c465d';ctx.fillRect(sx+12,sy+12,4,16);
-  }else{
-   ctx.globalAlpha=.8;
-   ctx.fillStyle='#5e7fc0';ctx.fillRect(sx+8,sy+6,17,17);
-   ctx.fillStyle='#b5d9ef';ctx.fillRect(sx+13,sy+2,7,18);
-   ctx.fillStyle='#f5e3a8';ctx.fillRect(sx+15,sy+7,3,8);
-   ctx.globalAlpha=1;
-  }
- }
 
 function drawRegionLandmarks(){
  const kind=region().kind;
