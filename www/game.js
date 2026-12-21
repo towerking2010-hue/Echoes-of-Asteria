@@ -33,7 +33,22 @@ function isComplete(id){return !!game.flags[id]}
 function questIndex(){if(!isComplete('rowan'))return 0;if(!isComplete('life'))return 1;if(!isComplete('dreams'))return 2;if(!isComplete('memory'))return 3;if(!isComplete('boss'))return 4;return 5}
 function questText(){return quests[questIndex()]}
 function hud(){if(!gameStarted)return;$('heroName').textContent='Wanderer · Lv '+player.level;$('hpbar').style.width=(100*player.hp/player.maxHp)+'%';$('xpbar').style.width=(100*player.xp/(player.level*65))+'%';$('gold').textContent='✦ '+player.gold+' · ◈ '+game.inventory.crystal;$('areaName').textContent=region().name;$('questText').textContent=questText().title;$('questDetail').textContent=questIndex()===1?'Defeat forest guardians: '+game.kills.forest+'/3, then find the Life Echo.':questIndex()===2?'Defeat crystal guardians: '+game.kills.cave+'/4, then find the Dreams Echo.':questIndex()===3?'Defeat kingdom sentinels: '+game.kills.ruin+'/5, then find the Memory Echo.':questIndex()===4?'Enter the Astral Sanctuary and defeat the Hollow King.':questIndex()===5?'The echoes have returned. Speak with Arielle.':questText().desc;$('levelText').textContent='LV '+player.level}
-function makeMap(){const map=[];for(let y=0;y<MAP_H;y++){const row=[];for(let x=0;x<MAP_W;x++){const edge=x===0||y===0||x===MAP_W-1||y===MAP_H-1;let blocked=edge;let decor=(Math.sin(x*12.989+y*78.233)*43758.5453)%1;if(player.region===0){blocked=blocked||((x===13||x===14)&&y>5&&y<17)||((x===43||x===44)&&y>20&&y<37)}else if(player.region===1){blocked=blocked||((x%13===0)&&y>3&&y<MAP_H-4&&x!==26)||((y===9||y===10)&&x>4&&x<20)}else if(player.region===2){blocked=blocked||((x%12===0)&&y>3&&y<MAP_H-4)||((y%11===0)&&x>6&&x<MAP_W-6)}else if(player.region===3){blocked=blocked||((x%10===0)&&y>4&&y<MAP_H-4)||((y===15||y===16)&&x>15&&x<48)}else{blocked=blocked||((x%14===0)&&y>4&&y<MAP_H-4)}row.push({blocked,decor})}map.push(row)}return map}
+function makeMap(){const map=[];for(let y=0;y<MAP_H;y++){const row=[];for(let x=0;x<MAP_W;x++){const edge=x===0||y===0||x===MAP_W-1||y===MAP_H-1;let blocked=edge;let decor=(Math.sin(x*12.989+y*78.233)*43758.5453)%1;if(player.region===0){blocked=blocked||((x===13||x===14)&&y>5&&y<17)||((x===43||x===44)&&y>20&&y<37)}else if(player.region===1){blocked=blocked||((x%13===0)&&y>3&&y<MAP_H-4&&x!==26)||((y===9||y===10)&&x>4&&x<20)}else if(player.region===2){blocked=blocked||((x%12===0)&&y>3&&y<MAP_H-4)||((y%11===0)&&x>6&&x<MAP_W-6)}else if(player.region===3){blocked=blocked||((x%10===0)&&y>4&&y<MAP_H-4)||((y===15||y===16)&&x>15&&x<48)}else{blocked=blocked||((x%14===0)&&y>4&&y<MAP_H-4)}
+// Carve readable authored route corridors to each region's story landmark.
+if(player.region===0){
+ if((y>=24&&y<=27&&x>=4&&x<=58)||(x>=26&&x<=29&&y>=7&&y<=37))blocked=false;
+ if((y>=33&&y<=35&&x>3&&x<60)||(x>=5&&x<=7&&y>5&&y<37))blocked=true;
+ if((x>=8&&x<=10&&y>=9&&y<=11)||(x>=34&&x<=36&&y>=9&&y<=11)||(x>=12&&x<=14&&y>=29&&y<=31))blocked=true;
+}else if(player.region===1){
+ if((y>=24&&y<=27&&x>=3&&x<=55)||(x>=50&&x<=53&&y>=6&&y<=27))blocked=false;
+}else if(player.region===2){
+ if((y>=24&&y<=27&&x>=3&&x<=55)||(x>=50&&x<=53&&y>=6&&y<=27))blocked=false;
+}else if(player.region===3){
+ if((y>=24&&y<=27&&x>=3&&x<=55)||(x>=50&&x<=53&&y>=6&&y<=27))blocked=false;
+}else{
+ if((y>=24&&y<=27&&x>=3&&x<=55)||(x>=43&&x<=50&&y>=18&&y<=24))blocked=false;
+}
+row.push({blocked,decor})}map.push(row)}return map}
 let map=makeMap();
 function solidAt(x,y){const tx=Math.floor(x/TILE),ty=Math.floor(y/TILE);return !map[ty]||!map[ty][tx]||map[ty][tx].blocked}
 function canMove(x,y){const r=10;return !solidAt(x-r,y-r)&&!solidAt(x+r,y-r)&&!solidAt(x-r,y+r)&&!solidAt(x+r,y+r)}
