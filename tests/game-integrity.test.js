@@ -52,7 +52,7 @@ test('Hollow King has a telegraphed ranged attack that can hit and be dodged', (
 
 test('world renderer uses the declared TILE constant for camera bounds and movement limits', () => {
   assert.match(game, /const TILE=32/);
-  assert.doesNotMatch(game, /\\bT\\b/);
+  assert.doesNotMatch(game, /\bT\b/);
   assert.match(game, /cam\.x=clamp\(player\.x-vw\/2,0,MAP_W\*TILE-vw\)/);
   assert.match(game, /cam\.y=clamp\(player\.y-vh\/2,0,MAP_H\*TILE-vh\)/);
 });
