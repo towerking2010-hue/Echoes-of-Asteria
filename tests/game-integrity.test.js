@@ -118,7 +118,7 @@ test('pixel actors include directional player poses and walking/idle animation',
 });
 
 test('the active biome renderer uses handcrafted region landmarks and pixel actors', () => {
-  for (const marker of ["function drawRegionLandmarks(", "r.kind==='village'||r.kind==='forest'", "r.kind==='cave'", "r.kind==='ruins'", "ctx.fillStyle='#b5d9ef'", "step=3", "sx-24+px*step,sy-39+yy*step+bob", "if(!game.dungeon)drawRegionLandmarks()"]) {
+  for (const marker of ["function drawRegionLandmarks(", "r.kind==='village'||r.kind==='forest'", "r.kind==='cave'", "r.kind==='ruins'", "place(20,17,48,52", "place(41,9,66,72", "place(41,8,76,80", "place(35,8,82,86", "step=3", "sx-24+px*step,sy-39+yy*step+bob", "if(!game.dungeon)drawRegionLandmarks()"]) {
     assert.ok(game.includes(marker), 'missing visual upgrade: ' + marker);
   }
   assert.equal((game.match(/function drawWorld\(\)/g)||[]).length, 1, 'duplicate renderers must not shadow the active world art');
