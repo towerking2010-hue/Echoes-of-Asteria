@@ -398,12 +398,6 @@ function drawRegionLandmarks(){
   });
  }
 }
- if(!game.dungeon)drawRegionLandmarks();
- // Ambient pixel accents and a soft, restrained vignette.
- ctx.globalAlpha=.10;ctx.fillStyle='#fff4c9';
- for(let i=0;i<9;i++){const x=(i*137+Math.floor(worldTime*7))%vw,y=(i*83+Math.floor(worldTime*3))%vh;ctx.fillRect(x,y,2,2)}
- ctx.globalAlpha=1;
- const grad=ctx.createRadialGradient(vw/2,vh/2,Math.min(vw,vh)*.2,vw/2,vh/2,Math.max(vw,vh)*.72);grad.addColorStop(0,'#0000');grad.addColorStop(1,'#101a2c44');ctx.fillStyle=grad;ctx.fillRect(0,0,vw,vh);
 }
 function drawPixelActor(x,y,kind,color,label){
  const sx=Math.round(x-cam.x),sy=Math.round(y-cam.y),step=3;
