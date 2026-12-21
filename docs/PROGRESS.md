@@ -24,8 +24,11 @@ Last updated: 2026-12-21 (latest CI verification recorded)
 - Hollow King combat now shows an aimed attack telegraph before firing; its second phase fires a three-projectile spread and uses corrected, normalized orbit movement.
 - Android lifecycle handling now saves on app background/page hide and clears held movement/attack inputs to prevent stuck controls after returning to the game.
 - Player pixel actor now has direction-specific facing poses and alternating walk frames; slime and wisp idle bobbing adds motion to the overworld. This is a first animation pass, not the final authored sprite-sheet set.
+- Five optional Ancient Star Shrines are now placed along the five regions' main routes. Each can be awakened once for +8 maximum HP, a full heal, +1 Ether, XP and a persistent checkpoint; repeat visits give a story response without duplicating rewards. Automated integrity coverage was added.
 
 ## Validation status
+
+- Shrine/checkpoint implementation and regression coverage are committed after the last fully verified CI snapshot. Their new commit has not yet been covered by a successful workflow run; do not treat the previous CI result as validation of these changes.
 
 - Earlier redesign commits passed the repository test suite, Chromium startup/canvas smoke test, and Android debug packaging.
 - Current branch head `f373b616be009ab9b9863012aebb21f47c6e5aa9` passed GitHub Actions run `50751247880` on 2026-12-21. All workflow steps succeeded: repository tests, Chromium browser runtime smoke, Capacitor Android sync, landscape orientation lock, Android debug APK build, and both artifact uploads.
@@ -36,7 +39,7 @@ Last updated: 2026-12-21 (latest CI verification recorded)
 
 1. Replace code-drawn placeholder scenery with a consistent, handcrafted tileset and authored maps for every region and sub-area.
 2. Produce complete player, NPC, companion, enemy and boss sprite sheets with directional walk/idle/attack/hurt/cast animations; player facing/walk frames and creature idle motion have an initial procedural pass.
-3. Build the genuinely connected continent, dungeons, interiors, shortcuts, secrets and optional exploration content.
+3. Build the genuinely connected continent, dungeons, interiors, shortcuts, secrets and optional exploration content; the five Star Shrines are the first optional exploration/checkpoint layer, not a substitute for dungeons.
 4. Complete and balance real-time combat, spirit trials, bosses, progression, quests, items, equipment and companion abilities; the Hollow King now has a readable wind-up and escalated second phase.
 5. Finish all story content, dialogue, character moments, and a fuller original music and sound-design pass; the first regional ambient score is now in place.
 6. Complete the full UI set: bag, equipment, quest journal, discovered-area map, spirit bonds, settings, save management and battle screens.
