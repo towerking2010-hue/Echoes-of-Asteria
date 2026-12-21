@@ -22,7 +22,7 @@ test('all five regions and story echoes are implemented', () => {
 });
 
 test('core RPG systems are present', () => {
-  for (const feature of ['localStorage','Echo Burst','function doAttack','function dodge','function usePotion','function levelUp','function openShop','function save','function load','function respawn']) assert.ok(game.includes(feature), 'missing '+feature);
+  for (const feature of ['localStorage','ECHO BURST','function doAttack','function dodge','function usePotion','function levelUp','function openShop','function save','function load','function respawn']) assert.ok(game.includes(feature), 'missing '+feature);
 });
 
 test('mobile manifest requests landscape orientation', () => {
