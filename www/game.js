@@ -301,9 +301,21 @@ function drawPixelActor(x,y,kind,color,label){
  knight:['.....111111.....','....12222221....','....12224421....','.....122221.....','..111122222111..','.122222222222221.','.122222222222221.','..111122222111..','.....11..11.....','....111..111....'],
  boss:['.....111111.....','...1122222211...','..122222222221..','.122224222222221.','.122222222222221.','..122222222221..','..112222222211..','.122222222222221.','12222222222222221','..1111....1111..']
  };
- const palette=palettes[kind]||palettes.npc,rows=sprites[kind]||sprites.npc;
- const bob=(kind==='player'||kind==='npc')&&Math.sin(worldTime*9+(x+y))>.5?1:0;
- for(let yy=0;yy<rows.length;yy++)for(let xx=0;xx<rows[yy].length;xx++){const k=rows[yy][xx];if(k!=='.'&&palette[k]){ctx.fillStyle=palette[k];ctx.fillRect(sx-16+xx*step,sy-26+yy*step+bob,step,step)}}
+ const palette=palettes[kind]||palettes.npc,baseRows=sprites[kind]||sprites.npc;
+ const playerMoving=kind==='player'&&(Math.abs(stick.x)+Math.abs(stick.y)>.08||keys.arrowup||keys.arrowdown||keys.arrowleft||keys.arrowright||keys.w||keys.a||keys.s||keys.d||!!tapTarget);
+ const walkFrame=playerMoving?Math.floor(worldTime*10)%2:0,direction=kind==='player'?player.facing:'down';
+ const rows=kind==='player'?baseRows.map((row,index)=>{
+  if(direction==='up'&&(index===3||index===4))return '....55555555....';
+  if(direction==='left'&&index===4)return '....64774465....';
+  if(direction==='right'&&index===4)return '....64447765....';
+  if(walkFrame&&index===11)return '......1111......';
+  if(walkFrame&&index===12)return '....11....11....';
+  if(walkFrame&&index===13)return '.....11..11.....';
+  if(!walkFrame&&index===11)return '.....1.11.1.....';
+  return row;
+ }):baseRows;
+ const bob=(kind==='player'&&playerMoving||kind==='npc'||kind==='slime'||kind==='wisp')&&Math.sin(worldTime*(kind==='slime'||kind==='wisp'?7:9)+(x+y))>.5?1:0;
+ for(let yy=0;yy<rows.length;yy++)for(let xx=0;xx<rows[yy].length;xx++){const px=direction==='left'&&kind==='player'?rows[yy].length-1-xx:xx,k=rows[yy][xx];if(k!=='.'&&palette[k]){ctx.fillStyle=palette[k];ctx.fillRect(sx-16+px*step,sy-26+yy*step+bob,step,step)}}
  if(kind==='player'&&attackTimer>0){const f=face();ctx.fillStyle='#f8e7ad';ctx.fillRect(sx+f.x*13-2,sy-9+f.y*13,5,5)}
  if(label){ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#1c2c40';ctx.strokeText(label,sx,sy-31);ctx.fillStyle='#fff0d0';ctx.fillText(label,sx,sy-31)}
 }
