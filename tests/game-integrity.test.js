@@ -147,3 +147,13 @@ test('Star Shrines render as distinct animated landmarks rather than ordinary NP
   assert.match(game, /Star Shrine/);
   assert.match(game, /Math\.sin\(worldTime\*2\.8\)/);
 });
+
+test('each region renders its own ambient particles and soft environmental lighting', () => {
+  assert.match(game, /function drawAtmosphere\(\)/);
+  assert.match(game, /const kind=region\(\)\.kind,colors=/);
+  for (const kind of ['village', 'forest', 'cave', 'ruins', 'astral']) {
+    assert.ok(game.includes(kind), 'missing atmospheric region ' + kind);
+  }
+  assert.match(game, /createRadialGradient\(/);
+  assert.match(game, /drawWorld\(\);drawAtmosphere\(\)/);
+});
