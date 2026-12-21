@@ -21,6 +21,8 @@ Last updated: 2026-12-21
 - Regression tests for visual integration, navigable map routes, world-map UI and hybrid trial behavior.
 - Browser smoke test expanded to capture gameplay and world-map previews; workflow configured to publish those previews alongside the debug APK.
 - Original synthesized ambient score with five region-specific musical palettes, a saved music toggle, and mobile audio-context unlock from the Begin/Continue gesture.
+- Hollow King combat now shows an aimed attack telegraph before firing; its second phase fires a three-projectile spread and uses corrected, normalized orbit movement.
+- Android lifecycle handling now saves on app background/page hide and clears held movement/attack inputs to prevent stuck controls after returning to the game.
 
 ## Validation status
 
@@ -33,11 +35,11 @@ Last updated: 2026-12-21
 1. Replace code-drawn placeholder scenery with a consistent, handcrafted tileset and authored maps for every region and sub-area.
 2. Produce complete player, NPC, companion, enemy and boss sprite sheets with directional walk/idle/attack/hurt/cast animations.
 3. Build the genuinely connected continent, dungeons, interiors, shortcuts, secrets and optional exploration content.
-4. Complete and balance real-time combat, spirit trials, bosses, progression, quests, items, equipment and companion abilities.
+4. Complete and balance real-time combat, spirit trials, bosses, progression, quests, items, equipment and companion abilities; the Hollow King now has a readable wind-up and escalated second phase.
 5. Finish all story content, dialogue, character moments, and a fuller original music and sound-design pass; the first regional ambient score is now in place.
 6. Complete the full UI set: bag, equipment, quest journal, discovered-area map, spirit bonds, settings, save management and battle screens.
 7. Add accessibility options, localization readiness, performance profiling and save migration coverage.
-8. Test on physical Android devices including the Galaxy A31; fix touch, aspect-ratio, lifecycle, offline and performance issues.
+8. Test on physical Android devices including the Galaxy A31; fix touch, aspect-ratio, lifecycle, offline and performance issues. App-background saving and stuck-input recovery have initial automated coverage, but still need device verification.
 9. Produce and verify the final Android release package. Debug APKs are test builds, not final signed releases.
 
 ## Release discipline
