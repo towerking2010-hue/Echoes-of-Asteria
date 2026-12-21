@@ -272,6 +272,40 @@ function drawWorld(){
   const sign=(tx,ty)=>{const x=tx*TILE-cam.x,y=ty*TILE-cam.y;ctx.fillStyle='#654a39';ctx.fillRect(x+14,y+12,4,19);ctx.fillStyle='#d9c28b';ctx.fillRect(x+5,y+5,24,12);ctx.fillStyle='#72523d';ctx.fillRect(x+8,y+8,18,2)};
   sign(30,19);sign(39,17);
  }
+ // Region landmarks: foreground props are drawn only on blocked terrain, so
+ // they enrich the silhouette without covering walkable routes or actors.
+ for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+  if(!map[y]?.[x]?.blocked)continue;
+  const sx=Math.floor(x*TILE-cam.x),sy=Math.floor(y*TILE-cam.y);
+  if(sx<-36||sy<-44||sx>vw+36||sy>vh+44)continue;
+  const seed=Math.abs(Math.sin(x*91.7+y*37.3)*10000)%1;
+  if(r.kind==='village'||r.kind==='forest'){
+   if(seed>.16){
+    ctx.fillStyle='#172f2b88';ctx.fillRect(sx+8,sy+25,18,5);
+    ctx.fillStyle='#604b39';ctx.fillRect(sx+14,sy+15,5,17);
+    ctx.fillStyle=r.kind==='forest'?'#183f36':'#28523b';ctx.fillRect(sx+4,sy+5,25,17);
+    ctx.fillStyle=r.kind==='forest'?'#28634a':'#39734b';ctx.fillRect(sx+7,sy+1,20,18);
+    ctx.fillStyle='#79a66b';ctx.fillRect(sx+10,sy+5,7,5);
+    ctx.fillStyle='#a4bd78';ctx.fillRect(sx+18,sy+9,4,3);
+   }
+  }else if(r.kind==='cave'){
+   ctx.fillStyle='#27354e';ctx.fillRect(sx+5,sy+10,23,18);
+   ctx.fillStyle='#647e9c';ctx.fillRect(sx+8,sy+7,17,15);
+   ctx.fillStyle='#a3e5e8';ctx.fillRect(sx+13,sy+3,5,15);
+   ctx.fillStyle='#e1fbeb';ctx.fillRect(sx+14,sy+5,2,7);
+  }else if(r.kind==='ruins'){
+   ctx.fillStyle='#2e3044';ctx.fillRect(sx+5,sy+3,23,27);
+   ctx.fillStyle='#8c8290';ctx.fillRect(sx+8,sy+5,17,23);
+   ctx.fillStyle='#c2aeb0';ctx.fillRect(sx+6,sy+4,21,4);
+   ctx.fillStyle='#4c465d';ctx.fillRect(sx+12,sy+12,4,16);
+  }else{
+   ctx.globalAlpha=.8;
+   ctx.fillStyle='#5e7fc0';ctx.fillRect(sx+8,sy+6,17,17);
+   ctx.fillStyle='#b5d9ef';ctx.fillRect(sx+13,sy+2,7,18);
+   ctx.fillStyle='#f5e3a8';ctx.fillRect(sx+15,sy+7,3,8);
+   ctx.globalAlpha=1;
+  }
+ }
  // Ambient pixel accents and a soft, restrained vignette.
  ctx.globalAlpha=.10;ctx.fillStyle='#fff4c9';
  for(let i=0;i<9;i++){const x=(i*137+Math.floor(worldTime*7))%vw,y=(i*83+Math.floor(worldTime*3))%vh;ctx.fillRect(x,y,2,2)}
@@ -279,8 +313,8 @@ function drawWorld(){
  const grad=ctx.createRadialGradient(vw/2,vh/2,Math.min(vw,vh)*.2,vw/2,vh/2,Math.max(vw,vh)*.72);grad.addColorStop(0,'#0000');grad.addColorStop(1,'#101a2c44');ctx.fillStyle=grad;ctx.fillRect(0,0,vw,vh);
 }
 function drawPixelActor(x,y,kind,color,label){
- const sx=Math.round(x-cam.x),sy=Math.round(y-cam.y),step=2;
- ctx.fillStyle='#17253688';ctx.fillRect(sx-10,sy+7,20,4);
+ const sx=Math.round(x-cam.x),sy=Math.round(y-cam.y),step=3;
+ ctx.fillStyle='#17253688';ctx.fillRect(sx-12,sy+8,24,5);
  const palettes={
  player:{'.':null,'1':'#263248','2':'#4775a8','3':'#8eb7d8','4':'#f0c6a0','5':'#60423e','6':'#f1d58b','7':'#d8e5df'},
  npc:{'1':'#29364a','2':color||'#8eb7a0','3':'#e4d5b2','4':'#edc5a5','5':'#5d4650','6':'#f3d58e'},
@@ -315,9 +349,9 @@ function drawPixelActor(x,y,kind,color,label){
   return row;
  }):baseRows;
  const bob=(kind==='player'&&playerMoving||kind==='npc'||kind==='slime'||kind==='wisp')&&Math.sin(worldTime*(kind==='slime'||kind==='wisp'?7:9)+(x+y))>.5?1:0;
- for(let yy=0;yy<rows.length;yy++)for(let xx=0;xx<rows[yy].length;xx++){const px=direction==='left'&&kind==='player'?rows[yy].length-1-xx:xx,k=rows[yy][xx];if(k!=='.'&&palette[k]){ctx.fillStyle=palette[k];ctx.fillRect(sx-16+px*step,sy-26+yy*step+bob,step,step)}}
+ for(let yy=0;yy<rows.length;yy++)for(let xx=0;xx<rows[yy].length;xx++){const px=direction==='left'&&kind==='player'?rows[yy].length-1-xx:xx,k=rows[yy][xx];if(k!=='.'&&palette[k]){ctx.fillStyle=palette[k];ctx.fillRect(sx-24+px*step,sy-39+yy*step+bob,step,step)}}
  if(kind==='player'&&attackTimer>0){const f=face();ctx.fillStyle='#f8e7ad';ctx.fillRect(sx+f.x*13-2,sy-9+f.y*13,5,5)}
- if(label){ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#1c2c40';ctx.strokeText(label,sx,sy-31);ctx.fillStyle='#fff0d0';ctx.fillText(label,sx,sy-31)}
+ if(label){ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#1c2c40';ctx.strokeText(label,sx,sy-44);ctx.fillStyle='#fff0d0';ctx.fillText(label,sx,sy-44)}
 }
 function actor(x,y,color,kind,label){drawPixelActor(x,y,kind,color,label)}
 function draw(){
