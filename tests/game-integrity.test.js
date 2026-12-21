@@ -140,3 +140,10 @@ test('pause menu exposes equipment and spirit bond progression journals', () => 
     assert.ok(game.includes(label), 'missing progression entry ' + label);
   }
 });
+
+test('Star Shrines render as distinct animated landmarks rather than ordinary NPCs', () => {
+  assert.match(game, /function drawStarShrine\(x,y,awakened\)/);
+  assert.match(game, /n\.role==='shrine'\)drawStarShrine/);
+  assert.match(game, /Star Shrine/);
+  assert.match(game, /Math\.sin\(worldTime\*2\.8\)/);
+});
