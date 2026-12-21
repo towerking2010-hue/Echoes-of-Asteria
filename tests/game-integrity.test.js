@@ -229,6 +229,7 @@ test('smith upgrades persist and weapon damage is not double-counted', () => {
 });
 
 test('refined animated pixel actors are actually used in the live world renderer', () => {
+  assert.equal((game.match(/function draw\(\)/g)||[]).length,1,'there must be only one active world renderer');
   const drawStart = game.lastIndexOf('function draw(){');
   const draw = game.slice(drawStart, game.indexOf('function frame(', drawStart));
   assert.match(draw, /drawPixelActor\(player\.x,player\.y,'player'/);
