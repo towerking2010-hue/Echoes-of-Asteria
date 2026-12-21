@@ -1,8 +1,14 @@
-name: Build Android APK from uploaded source ZIP
+name: Build Echoes of Asteria Android APK
 on:
   push:
+    branches: [main]
     paths:
-      - "echoes-of-asteria-source.zip"
+      - "package.json"
+      - "package-lock.json"
+      - "capacitor.config.json"
+      - "www/**"
+      - "scripts/**"
+      - "tests/**"
       - ".github/workflows/build-apk-from-upload.yml"
   workflow_dispatch:
 permissions:
@@ -12,22 +18,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract uploaded project
+      - name: Verify committed game source
         run: |
-          test -f echoes-of-asteria-source.zip
-          unzip -o echoes-of-asteria-source.zip -d .
           test -f package.json
+          test -f capacitor.config.json
           test -f www/index.html
+          test -f www/game.js
+          test -f scripts/lock-landscape.js
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - name: Install dependencies
         run: npm install
-      - name: Run tests
+      - name: Run automated tests
         run: npm test
       - name: Generate Android project
         run: npx cap add android
@@ -38,7 +46,7 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
-      - name: Upload APK
+      - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
           name: echoes-of-asteria-android-debug
