@@ -139,7 +139,7 @@ if(player.region<4&&player.x>(MAP_W-2)*TILE){exitEast();}if(player.region>0&&pla
 saveClock+=dt;if(saveClock>35){saveClock=0;save(true)}}
 function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
 function drawWorld(){const r=region();ctx.fillStyle=r.dark;ctx.fillRect(0,0,vw,vh);cam.x=clamp(player.x-vw/2,0,MAP_W*TILE-vw);cam.y=clamp(player.y-vh/2,0,MAP_H*TILE-vh);const x0=Math.floor(cam.x/TILE),y0=Math.floor(cam.y/TILE),x1=Math.ceil((cam.x+vw)/TILE)+1,y1=Math.ceil((cam.y+vh)/TILE)+1;
-for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const t=map[y]?.[x];if(!t)continue;const sx=x*TILE-cam.x,sy=y*TILE-cam.y;ctx.fillStyle=t.blocked?(game.dungeon?'#11172e':'#172b34'):(game.dungeon?'#3a3d68':r.ground);ctx.fillRect(sx,sy,TILE+1,TILE+1);if(!t.blocked){const seed=Math.abs(Math.sin(x*91.7+y*17.3));if(seed>.86){ctx.fillStyle=r.accent+'55';ctx.fillRect(sx+7,sy+9,3,3);ctx.fillRect(sx+19,sy+22,2,2)}if(r.kind==='forest'&&seed>.94){ctx.fillStyle='#15392d';ctx.beginPath();ctx.arc(sx+16,sy+12,13,0,7);ctx.fill();ctx.fillStyle='#3f7654';ctx.fillRect(sx+13,sy+13,6,17)}if(r.kind==='cave'&&seed>.9){ctx.fillStyle='#a5ddeb44';ctx.beginPath();ctx.moveTo(sx+8,sy+30);ctx.lineTo(sx+15,sy+3);ctx.lineTo(sx+21,sy+30);ctx.fill()}}else{ctx.fillStyle='#0003';ctx.fillRect(sx+2,sy+3,28,28);ctx.fillStyle='#ffffff0c';ctx.fillRect(sx+4,sy+4,24,3)}}
+for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const t=map[y]?.[x];if(!t)continue;const sx=x*TILE-cam.x,sy=y*TILE-cam.y;ctx.fillStyle=t.blocked?(game.dungeon?'#11172e':'#172b34'):(game.dungeon?'#3a3d68':r.ground);ctx.fillRect(sx,sy,TILE+1,TILE+1);if(!t.blocked){const seed=Math.abs(Math.sin(x*91.7+y*17.3));if(game.dungeon&&x%8===4&&y%7===3){ctx.fillStyle='#9bb7ff22';ctx.fillRect(sx+7,sy+7,18,18);ctx.fillStyle='#cbd9ff88';ctx.fillRect(sx+15,sy+4,2,24);ctx.fillRect(sx+4,sy+15,24,2);ctx.fillRect(sx+10,sy+10,12,12)}if(seed>.86){ctx.fillStyle=r.accent+'55';ctx.fillRect(sx+7,sy+9,3,3);ctx.fillRect(sx+19,sy+22,2,2)}if(r.kind==='forest'&&seed>.94){ctx.fillStyle='#15392d';ctx.beginPath();ctx.arc(sx+16,sy+12,13,0,7);ctx.fill();ctx.fillStyle='#3f7654';ctx.fillRect(sx+13,sy+13,6,17)}if(r.kind==='cave'&&seed>.9){ctx.fillStyle='#a5ddeb44';ctx.beginPath();ctx.moveTo(sx+8,sy+30);ctx.lineTo(sx+15,sy+3);ctx.lineTo(sx+21,sy+30);ctx.fill()}}else{ctx.fillStyle='#0003';ctx.fillRect(sx+2,sy+3,28,28);ctx.fillStyle='#ffffff0c';ctx.fillRect(sx+4,sy+4,24,3)}}
 if(player.region<4){const gx=(MAP_W-1)*TILE-cam.x;ctx.fillStyle=r.accent+'66';ctx.fillRect(gx-22,0,22,vh);ctx.fillStyle=r.accent;ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('NEXT →',gx-34,vh/2)}
 }
 const pixelSprites={
@@ -371,7 +371,7 @@ function drawRegionLandmarks(){
   });
  }
 }
- drawRegionLandmarks();
+ if(!game.dungeon)drawRegionLandmarks();
  // Ambient pixel accents and a soft, restrained vignette.
  ctx.globalAlpha=.10;ctx.fillStyle='#fff4c9';
  for(let i=0;i<9;i++){const x=(i*137+Math.floor(worldTime*7))%vw,y=(i*83+Math.floor(worldTime*3))%vh;ctx.fillRect(x,y,2,2)}
