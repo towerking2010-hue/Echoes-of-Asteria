@@ -101,3 +101,10 @@ test('Hollow King telegraphs aimed shots and escalates into a phase-two spread',
   assert.match(game, /if\(e\.boss&&e\.windup>0\)/);
   assert.match(game, /const tangentX=-dy,tangentY=dx;dx=tangentX\*\.55\+dx\*\.45;dy=tangentY\*\.55\+dy\*\.45/);
 });
+
+test('Android app backgrounding saves progress and clears held touch input', () => {
+  assert.match(game, /document\.addEventListener\('visibilitychange'/);
+  assert.match(game, /if\(document\.hidden\)\{keys=\{\};stick\.x=0;stick\.y=0;attackHeld=false;tapTarget=null;if\(gameStarted\)save\(true\)/);
+  assert.match(game, /addEventListener\('pagehide',\(\)=>\{if\(gameStarted\)save\(true\)\}\)/);
+  assert.match(game, /else\{last=performance\.now\(\)\}/);
+});
