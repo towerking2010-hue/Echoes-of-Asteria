@@ -26,10 +26,11 @@ Last updated: 2026-12-21 (latest CI verification recorded)
 - Player pixel actor now has direction-specific facing poses and alternating walk frames; slime and wisp idle bobbing adds motion to the overworld. This is a first animation pass, not the final authored sprite-sheet set.
 - Five optional Ancient Star Shrines are now placed along the five regions' main routes. Each can be awakened once for +8 maximum HP, a full heal, +1 Ether, XP and a persistent checkpoint; repeat visits give a story response without duplicating rewards. Automated integrity coverage was added.
 - Pause menu now includes Equipment and Spirit Bonds journals, showing blade/guard upgrade ranks and combat stats, companion/echo restoration, boss resolution, and shrine discovery count.
+- Star Shrines have a distinct animated pixel landmark with a soft pulse and a different awakened state, rather than reusing the generic NPC sprite.
 
 ## Validation status
 
-- Star Shrine, Equipment and Spirit Bonds changes have new automated tests. Their GitHub Actions runs are queued/in progress; these additions are not yet CI-verified.
+- Star Shrine, Equipment and Spirit Bonds changes have new automated tests, including a check for the unique shrine landmark renderer. Their GitHub Actions runs are queued/in progress; these additions are not yet CI-verified.
 
 - Shrine/checkpoint implementation and regression coverage are committed after the last fully verified CI snapshot. Their new commit has not yet been covered by a successful workflow run; do not treat the previous CI result as validation of these changes.
 
