@@ -44,6 +44,27 @@ const server = http.createServer((req,res)=>{
     await page.locator('[data-tab="map"]').click();
     if(!(await page.locator('.world-map-frame').isVisible())) throw new Error('Connected world map did not render');
     await page.screenshot({path:'artifacts/asteria-world-map-preview.png'});
+    // Exercise the new dungeon using a seeded local save, including entry, save persistence and return.
+    const vaultPage=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+    const vaultErrors=[];vaultPage.on('pageerror',e=>vaultErrors.push(e.message));
+    const vaultSave={version:2,player:{x:15*32,y:25*32,region:3,hp:160,maxHp:160,level:4,xp:0,gold:250,attack:26,defense:3,facing:'down'},flags:{rowan:true,arielle:true,life:true,dreams:true,memory:true},inventory:{potion:3,herb:2,crystal:5,moonleaf:3,ether:2},equipment:{weapon:0,armor:0},upgrades:{weapon:0,armor:0},kills:{forest:3,cave:4,ruin:5},settings:{sound:false,music:false,showHints:false,screenShake:false},playTime:120,checkpoint:{region:3,x:15*32,y:25*32},dungeon:false,dungeonReturn:null};
+    await vaultPage.addInitScript(save=>localStorage.setItem('asteria-save-v2',JSON.stringify(save)),vaultSave);
+    await vaultPage.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+    await vaultPage.getByRole('button',{name:'Continue Journey'}).click();
+    await vaultPage.locator('#interact').click();
+    await vaultPage.locator('#dialogueNext').click();
+    await vaultPage.locator('#dialogueNext').click();
+    await vaultPage.waitForFunction(()=>document.querySelector('#areaName')?.textContent==='Starfall Vault');
+    const savedVault=await vaultPage.evaluate(()=>JSON.parse(localStorage.getItem('asteria-save-v2')||'{}'));
+    if(!savedVault.dungeon||savedVault.dungeonReturn?.region!==3)throw new Error('Vault entry/return point was not persisted');
+    await vaultPage.locator('#interact').click();
+    await vaultPage.locator('#dialogueNext').click();
+    await vaultPage.waitForFunction(()=>document.querySelector('#areaName')?.textContent==='Forgotten Kingdom');
+    const returned=await vaultPage.evaluate(()=>JSON.parse(localStorage.getItem('asteria-save-v2')||'{}'));
+    if(returned.dungeon||returned.dungeonReturn!==null)throw new Error('Vault return did not clear dungeon state');
+    if(vaultErrors.length)throw new Error('Vault browser runtime errors: '+vaultErrors.join(' | '));
+    await vaultPage.screenshot({path:'artifacts/asteria-vault-preview.png'});
+    await vaultPage.close();
     if(errors.length) throw new Error('Browser runtime errors: '+errors.join(' | '));
     console.log('BROWSER_SMOKE_OK '+JSON.stringify(state));
   } catch(e) { console.error(e); process.exitCode=1; }
