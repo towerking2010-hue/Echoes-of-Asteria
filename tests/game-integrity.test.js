@@ -238,5 +238,6 @@ test('refined animated pixel actors are actually used in the live world renderer
   assert.match(draw, /drawVaultPortal\(n\.x,n\.y,true\)/);
   assert.match(draw, /if\(e\.boss&&e\.windup>0\)/);
   assert.match(game, /if\(game\.dungeon&&x%8===4&&y%7===3\)/);
+  assert.match(game, /if\(player\.region<4&&!game\.dungeon\)/);
   assert.match(game, /if\(!game\.dungeon\)drawRegionLandmarks\(\)/);
 });
