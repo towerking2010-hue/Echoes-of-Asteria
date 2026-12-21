@@ -72,7 +72,7 @@ button:focus-visible{outline:3px solid #fff0b8;outline-offset:3px}
 .act.primary{background:linear-gradient(180deg,#d27e83,#a34f68 55%,#71394f);border-color:#ffe0c7}
 .act:active,.panel button:active,.title-card button:active,#potionBtn:active{filter:brightness(1.25);transform:translateY(2px)}
 #potionBtn{
-  right:18px;bottom:clamp(118px,22vh,158px);z-index:3;
+  right:18px;top:clamp(58px,12vh,82px);bottom:auto;z-index:3;
   border:2px solid #ffe1c8;border-radius:4px;
   background:linear-gradient(#d27a86,#91475d);box-shadow:0 3px 0 #392a3e,0 6px 12px #0008;
   color:#fff5df;padding:8px 12px;font:900 10px ui-monospace,monospace;letter-spacing:.08em;
@@ -186,7 +186,7 @@ button:focus-visible{outline:3px solid #fff0b8;outline-offset:3px}
   #pad{width:clamp(84px,17vw,104px);height:clamp(84px,17vw,104px)}
   .actions{grid-template-columns:repeat(2,52px);gap:6px}
   .act{height:48px}
-  #potionBtn{bottom:112px}
+  #potionBtn{top:58px;bottom:auto}
   .title-card{padding:12px 18px}
   .title-mark{font-size:38px}
   .title-card h1{font-size:clamp(25px,5vw,36px)}
