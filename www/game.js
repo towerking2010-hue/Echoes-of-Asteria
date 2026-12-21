@@ -316,6 +316,55 @@ function drawWorld(){
    ctx.globalAlpha=1;
   }
  }
+
+function drawRegionLandmarks(){
+ const kind=region().kind;
+ const place=(tx,ty,w,h,paint)=>{const x=Math.round(tx*TILE-cam.x),y=Math.round(ty*TILE-cam.y);if(x<-w-20||y<-h-20||x>vw+20||y>vh+20)return;paint(x,y)};
+ if(kind==='village'){
+  place(20,17,48,52,(x,y)=>{
+   ctx.fillStyle='#25384b';ctx.fillRect(x+4,y+24,42,24);
+   ctx.fillStyle='#78999a';ctx.fillRect(x+7,y+19,36,19);ctx.fillStyle='#b8d0bd';ctx.fillRect(x+10,y+18,30,4);
+   ctx.fillStyle='#d5bd83';ctx.fillRect(x+2,y+13,46,7);ctx.fillStyle='#f5e5b5';ctx.fillRect(x+19,y+15,12,3);
+   ctx.fillStyle='#5a8290';ctx.fillRect(x+11,y+28,28,12);ctx.fillStyle='#b9e5df';ctx.fillRect(x+15,y+30,20,5);
+   ctx.globalAlpha=.35+.12*Math.sin(worldTime*2);ctx.fillStyle='#fff0b8';ctx.fillRect(x+20,y+25,7,2);ctx.globalAlpha=1;
+  });
+  place(44,19,22,44,(x,y)=>{ctx.fillStyle='#604b39';ctx.fillRect(x+9,y+9,5,33);ctx.fillStyle='#e5c88e';ctx.fillRect(x+2,y+3,19,14);ctx.fillStyle='#fff0b5';ctx.fillRect(x+5,y+6,13,7);ctx.globalAlpha=.5+.3*Math.sin(worldTime*3);ctx.fillStyle='#f4d58b';ctx.fillRect(x+8,y+8,7,4);ctx.globalAlpha=1});
+ }else if(kind==='forest'){
+  place(42,8,74,90,(x,y)=>{
+   ctx.fillStyle='#172f2b';ctx.fillRect(x+28,y+43,19,43);ctx.fillStyle='#3a6047';ctx.fillRect(x+22,y+32,31,52);
+   ctx.fillStyle='#1d493b';ctx.fillRect(x+5,y+21,64,35);ctx.fillRect(x+13,y+7,49,39);ctx.fillRect(x+22,y,33,28);
+   ctx.fillStyle='#3b7954';ctx.fillRect(x+13,y+16,49,28);ctx.fillRect(x+20,y+5,34,27);
+   ctx.fillStyle='#8bbf79';ctx.fillRect(x+24,y+12,7,6);ctx.fillRect(x+45,y+27,9,5);
+   ctx.globalAlpha=.35+.22*Math.sin(worldTime*2.2);ctx.fillStyle='#d4f3a3';ctx.fillRect(x+32,y+31,8,12);ctx.globalAlpha=1;
+  });
+ }else if(kind==='cave'){
+  place(41,9,66,72,(x,y)=>{
+   ctx.fillStyle='#26364f';ctx.fillRect(x+8,y+50,53,15);ctx.fillStyle='#516d8e';ctx.fillRect(x+13,y+43,42,10);
+   const crystal=(cx,base,height,col,light)=>{ctx.fillStyle='#263e5b';ctx.fillRect(x+cx-5,y+base-height+4,12,height);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x+cx,y+base-height);ctx.lineTo(x+cx+8,y+base-7);ctx.lineTo(x+cx+5,y+base);ctx.lineTo(x+cx-5,y+base);ctx.closePath();ctx.fill();ctx.fillStyle=light;ctx.fillRect(x+cx-1,y+base-height+7,2,height-13)};
+   crystal(23,53,43,'#6fc4d2','#d4ffff');crystal(43,52,58,'#779bd1','#d9edff');crystal(56,55,30,'#72c7bd','#d6fff1');
+   ctx.globalAlpha=.22+.14*Math.sin(worldTime*2.6);ctx.fillStyle='#9ceafa';ctx.beginPath();ctx.arc(x+42,y+27,30,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+  });
+ }else if(kind==='ruins'){
+  place(41,8,76,80,(x,y)=>{
+   ctx.fillStyle='#292b40';ctx.fillRect(x+4,y+62,68,9);
+   for(const px of [8,55]){ctx.fillStyle='#4d4b61';ctx.fillRect(x+px,y+17,13,46);ctx.fillStyle='#928392';ctx.fillRect(x+px-3,y+13,19,7);ctx.fillStyle='#c3aeb0';ctx.fillRect(x+px,y+18,4,35);ctx.fillStyle='#38364d';ctx.fillRect(x+px+8,y+29,4,27)}
+   ctx.fillStyle='#6f647c';ctx.fillRect(x+17,y+11,43,9);ctx.fillStyle='#b9a0a5';ctx.fillRect(x+21,y+8,35,5);
+   ctx.fillStyle='#d2b0a7';ctx.fillRect(x+33,y+29,9,24);ctx.fillStyle='#473b57';ctx.fillRect(x+36,y+31,3,19);
+   ctx.globalAlpha=.3+.16*Math.sin(worldTime*1.7);ctx.fillStyle='#d7a6bd';ctx.fillRect(x+34,y+25,7,4);ctx.globalAlpha=1;
+  });
+ }else{
+  place(35,8,82,86,(x,y)=>{
+   ctx.globalAlpha=.45;ctx.strokeStyle='#8ea9e9';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x+41,y+47,34,40,0,Math.PI,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+   ctx.fillStyle='#354a7a';ctx.fillRect(x+5,y+44,13,29);ctx.fillRect(x+64,y+44,13,29);
+   ctx.fillStyle='#7895c6';ctx.fillRect(x+9,y+39,5,30);ctx.fillRect(x+68,y+39,5,30);
+   ctx.fillStyle='#f5d991';ctx.beginPath();ctx.moveTo(x+41,y+10);ctx.lineTo(x+49,y+36);ctx.lineTo(x+41,y+49);ctx.lineTo(x+33,y+36);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#fff7d6';ctx.fillRect(x+39,y+19,4,16);
+   const orbit=worldTime*1.1;ctx.fillStyle='#dce9ff';ctx.fillRect(x+41+Math.cos(orbit)*29,y+42+Math.sin(orbit)*22,4,4);
+   ctx.fillStyle='#aebdf2';ctx.fillRect(x+41+Math.cos(orbit+Math.PI)*29,y+42+Math.sin(orbit+Math.PI)*22,3,3);
+  });
+ }
+}
+ drawRegionLandmarks();
  // Ambient pixel accents and a soft, restrained vignette.
  ctx.globalAlpha=.10;ctx.fillStyle='#fff4c9';
  for(let i=0;i<9;i++){const x=(i*137+Math.floor(worldTime*7))%vw,y=(i*83+Math.floor(worldTime*3))%vh;ctx.fillRect(x,y,2,2)}
