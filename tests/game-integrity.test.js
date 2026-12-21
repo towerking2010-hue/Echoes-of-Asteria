@@ -157,3 +157,15 @@ test('each region renders its own ambient particles and soft environmental light
   assert.match(game, /createRadialGradient\(/);
   assert.match(game, /drawWorld\(\);drawAtmosphere\(\)/);
 });
+
+test('five regional treasure caches are discoverable, persistent and grant distinct supplies', () => {
+  for (const flag of ['chest0:false','chest1:false','chest2:false','chest3:false','chest4:false']) {
+    assert.ok(game.includes(flag), 'missing cache save flag ' + flag);
+  }
+  assert.match(game, /One tucked-away cache rewards exploration in every region/);
+  assert.match(game, /role:'chest',index:r/);
+  assert.match(game, /case'chest'/);
+  assert.match(game, /const rewards=\[\{gold:45,potion:1,herb:1\}/);
+  assert.match(game, /function drawTreasureChest\(/);
+  assert.match(game, /n\.role==='chest'\)drawTreasureChest/);
+});
