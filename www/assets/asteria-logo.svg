@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+<title id="title">Echoes of Asteria</title><desc id="desc">A golden eight-point star crystal above the title Echoes of Asteria.</desc>
+<defs>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff3bd"/><stop offset=".48" stop-color="#f6d47e"/><stop offset="1" stop-color="#b77b42"/></linearGradient>
+ <linearGradient id="teal" x2="1" y2="1"><stop stop-color="#c5fff0"/><stop offset=".5" stop-color="#54cbb9"/><stop offset="1" stop-color="#286c83"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g fill="none" stroke="#e8c77f" stroke-width="3" opacity=".8">
+ <circle cx="480" cy="122" r="78"/><circle cx="480" cy="122" r="94" stroke-dasharray="3 12"/>
+ <path d="M480 12V35M480 209v23M370 122h23M567 122h23M402 44l16 16M542 184l16 16M558 44l-16 16M418 184l-16 16"/>
+</g>
+<g filter="url(#glow)">
+ <path d="M480 42 499 100 558 122 499 143 480 202 461 143 402 122 461 100Z" fill="url(#gold)" stroke="#fff0bb" stroke-width="4"/>
+ <path d="m480 66 9 48 47 8-47 9-9 48-9-48-47-9 47-8Z" fill="url(#teal)" stroke="#e8fff2" stroke-width="2"/>
+ <path d="m480 82 0 80M440 122h80" stroke="#fff5ce" stroke-width="3"/>
+</g>
+<g fill="#fff0c7"><path d="m344 94 5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="m616 73 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="m635 169 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+<text x="480" y="294" text-anchor="middle" fill="url(#gold)" stroke="#18253b" stroke-width="8" paint-order="stroke" font-family="Georgia,serif" font-size="70" font-weight="bold" letter-spacing="8">ECHOES</text>
+<path d="M210 316H750" stroke="#d9bb7c" stroke-width="2" opacity=".8"/>
+<text x="480" y="374" text-anchor="middle" fill="#f5e8c7" stroke="#17253b" stroke-width="6" paint-order="stroke" font-family="Georgia,serif" font-size="54" letter-spacing="12">OF ASTERIA</text>
+</svg>
