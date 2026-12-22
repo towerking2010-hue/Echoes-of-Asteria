@@ -38,8 +38,19 @@ test('Android launcher manifest is locked to landscape', () => {
 
 test('service worker caches and updates the offline game shell', () => {
   const sw = fs.readFileSync('www/sw.js', 'utf8');
-  assert.match(sw, /asteria-shell-v2/);
+  assert.match(sw, /asteria-shell-v3/);
   assert.match(sw, /skipWaiting/);
   assert.match(sw, /clients\.claim/);
   assert.match(sw, /game\.js/);
+  assert.match(sw, /redesign\.css/);
+});
+
+test('original title logo is integrated and available offline', () => {
+  assert.match(html, /assets\/asteria-logo\.svg/);
+  assert.match(html, /class="title-logo"/);
+  const logo = fs.readFileSync('www/assets/asteria-logo.svg', 'utf8');
+  assert.match(logo, /Echoes of Asteria/);
+  assert.match(logo, /ECHOES/);
+  const sw = fs.readFileSync('www/sw.js', 'utf8');
+  assert.match(sw, /assets\/asteria-logo\.svg/);
 });

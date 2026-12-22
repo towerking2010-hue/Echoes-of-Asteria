@@ -1,0 +1,210 @@
+/* Echoes of Asteria — Starfall UI + pixel-art presentation system */
+:root{
+  color-scheme:dark;
+  --ink:#111d31;--ink2:#20344f;--panel:#263d59;--panel-hi:#3a5876;
+  --cream:#fff1cf;--gold:#f4d58b;--mint:#b7e4bd;--rose:#ee9ca5;
+  --frame:#d9c99d;--edge:#8198a4;--shadow:#091321;
+  --pixel-shadow:0 3px 0 #101c30,0 6px 0 #091321,0 10px 24px #07101d88;
+}
+*{box-sizing:border-box}
+html,body{background:#17243a;color:var(--cream);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+body{isolation:isolate}
+#game{image-rendering:pixelated;image-rendering:crisp-edges}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff0b8;outline-offset:3px}
+
+/* In-world HUD: carved, readable, and deliberately chunky. */
+#hud{padding:clamp(7px,1.4vw,14px);align-items:flex-start;gap:9px;z-index:4}
+.hudbox{
+  position:relative;min-height:42px;
+  background:linear-gradient(180deg,#405c79f5 0%,#2b4362f5 52%,#203550f5 100%);
+  border:2px solid #c4c8ae;border-radius:3px;
+  box-shadow:inset 0 0 0 2px #182a42,0 3px 0 #101c30,0 6px 12px #07101d99;
+  color:#fff4d8;text-shadow:1px 1px #17263b;
+  font-family:ui-monospace,"Trebuchet MS",monospace;
+  font-size:clamp(10px,1.5vw,13px);padding:7px 10px;
+}
+#hud>div:first-child{min-width:min(205px,32vw)}
+#heroName{display:block;color:#ffe7a7;letter-spacing:.035em;font-size:clamp(10px,1.55vw,13px)}
+#hud>div:nth-child(2){line-height:1.45;text-align:center;min-width:clamp(112px,19vw,190px)}
+#levelText{color:#c4e7d4;font-weight:900}
+#gold{color:#ffe39a}
+#areaName{color:#f5e8c8;font-size:clamp(9px,1.3vw,11px)}
+#hud #menuBtn{min-width:74px;min-height:42px;padding:7px 11px;color:#fff2d2!important;font-weight:900;letter-spacing:.04em}
+.bar{height:9px;border:1px solid #101d31;background:#111d30;border-radius:1px;width:min(25vw,168px);margin-top:5px;box-shadow:inset 0 1px 3px #000b}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d95168,#ff9c82);box-shadow:inset 0 1px #ffffff66;transition:width .18s steps(8)}
+.bar.xp i{background:linear-gradient(90deg,#50aa91,#b6e7a7)}
+
+/* Quest ribbon stays out of the action while feeling like a tiny RPG quest card. */
+#quest{
+  top:clamp(66px,10vh,84px);left:12px;max-width:min(245px,38vw);
+  padding:9px 12px 10px 14px;background:linear-gradient(135deg,#314b68f2,#1b304af2);
+  border:2px solid #aebca9;border-left:5px solid var(--gold);border-radius:2px;
+  box-shadow:0 3px 0 #101c30,0 6px 14px #07101d88;
+  color:#fff0d0;font-family:ui-monospace,system-ui,monospace;font-size:10px;
+}
+#quest:after{content:"";position:absolute;right:7px;top:7px;width:5px;height:5px;background:#f4d58b;box-shadow:0 0 8px #f4d58b}
+#quest b{color:#ffe3a0!important;letter-spacing:.16em;font-size:9px}
+#questText{display:block;margin-top:3px;color:#fff1d0;font-weight:900;font-size:11px}
+#questDetail{color:#c9d8d0;line-height:1.4;margin-top:4px;font-size:10px}
+
+/* Touch controls: matching stone-and-brass controller pieces. */
+#controls{padding:0 20px max(14px,env(safe-area-inset-bottom));z-index:3;align-items:flex-end}
+#pad{width:clamp(96px,17vw,128px);height:clamp(96px,17vw,128px);filter:drop-shadow(0 5px 5px #07101d88)}
+.stick{
+  background:radial-gradient(circle at 50% 45%,#354f6d 0 40%,#1b2e48 41% 100%);
+  border:3px solid #d6cda9;border-radius:5px;
+  box-shadow:inset 0 0 0 3px #203752,inset 0 0 0 5px #708a91,0 3px 0 #101c30;
+}
+.nub{
+  border-radius:4px;background:linear-gradient(135deg,#b8d2c6,#668e91);
+  border:2px solid #f2e6c5;box-shadow:inset 0 0 0 2px #6d8c91,0 3px 0 #14243a;
+}
+.actions{grid-template-columns:repeat(2,clamp(49px,8vw,64px));gap:9px}
+.act{
+  position:relative;height:clamp(47px,9vw,60px);border-radius:5px;
+  border:2px solid #f0dfb5;background:linear-gradient(180deg,#6685a0,#365371 55%,#263e5b);
+  box-shadow:inset 0 0 0 2px #273f5b,0 3px 0 #101c30,0 6px 10px #07101d88;
+  color:#fff2d2;text-shadow:1px 2px #1a2a42;font-size:clamp(9px,1.35vw,11px);
+  font-weight:1000;letter-spacing:.045em;touch-action:manipulation;
+}
+.act:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff22;pointer-events:none}
+.act.primary{background:linear-gradient(180deg,#d27e83,#a34f68 55%,#71394f);border-color:#ffe0c7}
+.act:active,.panel button:active,.title-card button:active,#potionBtn:active{filter:brightness(1.25);transform:translateY(2px)}
+#potionBtn{
+  right:18px;top:clamp(58px,12vh,82px);bottom:auto;z-index:3;
+  border:2px solid #ffe1c8;border-radius:4px;
+  background:linear-gradient(#d27a86,#91475d);box-shadow:0 3px 0 #392a3e,0 6px 12px #0008;
+  color:#fff5df;padding:8px 12px;font:900 10px ui-monospace,monospace;letter-spacing:.08em;
+}
+
+/* Menus and journals: framed like a physical adventure-game UI. */
+#menu{background:radial-gradient(ellipse at 50% 45%,#263d58c9,#091321ed 78%);backdrop-filter:blur(3px);padding:12px;z-index:10}
+.panel{
+  position:relative;width:min(640px,100%);max-height:88dvh;overflow:auto;
+  border:3px solid #d9c99d;border-radius:3px;
+  background:linear-gradient(145deg,#3a5875 0%,#263f5d 42%,#1c304b 100%);
+  box-shadow:0 0 0 3px #14243a,0 0 0 5px #9a9a7e55,0 22px 65px #000c;
+  padding:clamp(14px,3vw,23px);color:#fff0d0;
+  scrollbar-color:#a9b99e #1b3049;
+}
+.panel:before,.panel:after{content:"✦";position:absolute;color:#f4d58b;font-size:13px;text-shadow:0 0 9px #f4d58b77;pointer-events:none}
+.panel:before{top:8px;left:10px}.panel:after{top:8px;right:10px}
+.panel h2{font-family:Georgia,serif;color:#ffe09b;text-shadow:2px 2px #1c2b42;margin:4px 0 10px;font-size:clamp(23px,4vw,31px);letter-spacing:.025em}
+.panel p{line-height:1.55;color:#e5e9dc}
+.panel button,.choice{
+  border:2px solid #d6cba8;border-radius:3px;
+  background:linear-gradient(#6484a0,#3b5877 60%,#2a4260);
+  box-shadow:inset 0 0 0 1px #ffffff22,0 2px 0 #14243a;
+  color:#fff3d4;padding:10px 12px;font-weight:800;margin:4px;touch-action:manipulation;
+}
+.panel button:hover,.choice:hover{filter:brightness(1.15)}
+.panel button:disabled{opacity:.48;filter:grayscale(.5)}
+.row{gap:8px}
+.muted{color:#c1d0cb;font-size:12px}
+.inventory{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.item{background:linear-gradient(135deg,#203852,#192d46);border:1px solid #8198a4;border-left:3px solid #d5bd83;border-radius:2px;padding:10px;font-size:12px;margin:5px 0;color:#fff0d0}
+.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.menu-grid button{margin:0;min-height:54px;padding:13px 8px;font-size:12px;letter-spacing:.04em}
+.map-list{gap:7px}
+.dialogue-head small,.panel>small{color:#c8d8d1;letter-spacing:.19em;font:900 9px ui-monospace,monospace}
+.dialogue-copy{font-family:Georgia,serif;font-size:clamp(16px,2.8vw,20px);line-height:1.55;min-height:75px;white-space:pre-line;color:#fff2d9}
+#toast{
+  top:18%;max-width:min(90vw,480px);padding:10px 16px;
+  background:linear-gradient(#405c79,#243d5b);border:2px solid var(--gold);
+  border-radius:3px;color:#fff2d2;box-shadow:0 4px 0 #111d30,0 8px 22px #0009;
+  font:900 11px ui-monospace,monospace;letter-spacing:.035em;
+}
+
+/* Title screen: a little pixel-art storybook cover, with a starfield. */
+#titleScreen{
+  isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 24%,#f5d58b30 0 8%,transparent 36%),
+    linear-gradient(180deg,#1c3554 0%,#31566d 47%,#1b354c 72%,#101c32 100%);
+}
+#titleScreen:before{
+  content:"";position:absolute;inset:-20%;
+  background-image:
+    radial-gradient(circle,#fff1c9 1px,transparent 1.8px),
+    radial-gradient(circle,#a9d9e9 1px,transparent 2px),
+    radial-gradient(circle,#f4d58b 1.5px,transparent 2.5px);
+  background-size:73px 61px,113px 89px,181px 137px;
+  background-position:0 0,31px 17px,70px 43px;
+  opacity:.62;animation:star-drift 38s linear infinite;pointer-events:none;z-index:-1;
+}
+#titleScreen:after{
+  content:"";position:absolute;left:-10%;right:-10%;bottom:-14%;
+  height:48%;background:
+    linear-gradient(135deg,transparent 0 18%,#172d43 18% 25%,transparent 25% 38%,#203b4d 38% 48%,transparent 48%),
+    linear-gradient(180deg,transparent,#0b1728 72%);
+  clip-path:polygon(0 38%,12% 15%,24% 48%,39% 8%,52% 45%,68% 13%,82% 43%,100% 20%,100% 100%,0 100%);
+  opacity:.9;z-index:-1;pointer-events:none;
+}
+.title-card{
+  position:relative;z-index:1;width:min(540px,100%);max-height:92dvh;overflow:auto;
+  padding:clamp(18px,3vh,28px) clamp(18px,4vw,34px);
+  background:linear-gradient(145deg,#294661f2,#1b3049f5);
+  border:3px solid #e2d2a7;border-radius:3px;
+  box-shadow:0 0 0 4px #15263e,0 0 0 6px #b9b18a55,0 18px 48px #06101dbb;
+}
+.title-card:before,.title-card:after{content:"✦";position:absolute;color:#f4d58b;font-size:16px;text-shadow:0 0 12px #f4d58b;pointer-events:none}
+.title-card:before{top:9px;left:12px}.title-card:after{top:9px;right:12px}
+.title-mark{font-size:clamp(42px,8vw,66px);color:#ffe39d;text-shadow:0 0 10px #f4d58b,0 0 30px #8dc7ef99;margin:0 0 3px;animation:mark-float 3s ease-in-out infinite}
+.title-card h1{
+  margin:0;color:#fff0c8;font-family:Georgia,serif;
+  font-size:clamp(30px,6.4vw,49px);line-height:.98;letter-spacing:.09em;
+  text-shadow:2px 3px #172942,4px 5px #0d192b;
+}
+.title-card p{color:#e1e8d9;line-height:1.48}
+.title-sub{font:900 9px ui-monospace,monospace!important;letter-spacing:.2em;color:#d4e4d9!important;margin:12px 0 18px}
+.title-card button{
+  display:block;width:min(300px,100%);margin:9px auto;padding:13px 14px;
+  border:2px solid #e5d5ae;border-radius:3px;
+  background:linear-gradient(#6787a1,#355573);box-shadow:0 3px 0 #14243a;
+  color:#fff2d5;font-weight:950;font-size:13px;letter-spacing:.045em;
+}
+.title-card button:first-of-type{background:linear-gradient(#d6a66c,#986246);border-color:#ffe0a6;color:#fff7dc}
+.title-card button:hover{filter:brightness(1.16)}
+.title-card .muted{font-size:10px;color:#c0d0cf}
+@keyframes star-drift{from{transform:translateY(0)}to{transform:translateY(36px)}}
+@keyframes mark-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* World-map components generated by the game keep the same visual language. */
+.world-map-frame{margin:12px 0;padding:12px 8px;background:#182b43;border:2px solid #b8c3a5;box-shadow:inset 0 0 0 3px #253c57}
+.world-map-frame svg{display:block;width:100%;height:auto;image-rendering:pixelated}
+.world-map-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.world-map-label{display:flex;flex-direction:column;gap:3px;padding:9px;background:#1d3049;border:1px solid #8198a4;color:#fff0d0;font-size:11px}
+.world-map-label small{color:#c3d2c9;font-size:10px}
+.world-map-label.current{border:2px solid #f4d58b;background:#354b62;box-shadow:inset 0 0 0 1px #f4d58b44}
+.world-map-label.locked{opacity:.58}
+@media(max-height:430px){
+  #hud{padding:5px 8px;gap:6px}
+  .hudbox{padding:5px 7px;min-height:36px}
+  #quest{top:59px;max-width:min(220px,36vw);padding:6px 9px}
+  #controls{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  #pad{width:clamp(84px,17vw,104px);height:clamp(84px,17vw,104px)}
+  .actions{grid-template-columns:repeat(2,52px);gap:6px}
+  .act{height:48px}
+  #potionBtn{top:58px;bottom:auto}
+  .title-card{padding:12px 18px}
+  .title-mark{font-size:38px}
+  .title-card h1{font-size:clamp(25px,5vw,36px)}
+  .title-sub{margin:7px 0 9px}
+  .title-card p{margin:7px 0}
+}
+@media(max-width:520px){
+  #hud>div:first-child{min-width:0}
+  #hud>div:nth-child(2){min-width:0}
+  #hud #menuBtn{min-width:60px;padding:6px}
+  .bar{width:min(23vw,135px)}
+  .inventory{grid-template-columns:1fr 1fr}
+  .world-map-labels{grid-template-columns:1fr}
+}
+@media(min-width:850px){
+  #controls{opacity:.9}
+  #pad{width:110px;height:110px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
