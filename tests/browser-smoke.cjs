@@ -19,6 +19,8 @@ const server = http.createServer((req,res)=>{
     const errors=[]; page.on('pageerror',e=>errors.push(e.message));
     await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
     if(!(await page.locator('#titleScreen').isVisible())) throw new Error('Title screen did not appear');
+    const logo=page.locator('.title-logo');
+    if(!(await logo.isVisible()) || !(await logo.evaluate(img=>img.complete && img.naturalWidth>0))) throw new Error('Title logo did not load');
     await page.getByRole('button',{name:'Begin New Journey'}).click();
     await page.waitForTimeout(900);
     const state=await page.evaluate(()=>{
@@ -35,16 +37,16 @@ const server = http.createServer((req,res)=>{
     const presentation=await page.evaluate(()=>({
       canvasRendering:getComputedStyle(document.querySelector('#game')).imageRendering,
       hudBorder:getComputedStyle(document.querySelector('.hudbox')).borderStyle,
-      titleFont:getComputedStyle(document.querySelector('.title-card h1')).fontFamily
+      titleLogoWidth:document.querySelector('.title-logo').naturalWidth
     }));
     if(presentation.canvasRendering!=='pixelated' && presentation.canvasRendering!=='crisp-edges') throw new Error('Pixel rendering mode missing: '+JSON.stringify(presentation));
+    if(presentation.titleLogoWidth<100) throw new Error('Title logo asset is unexpectedly small');
     fs.mkdirSync('artifacts',{recursive:true});
     await page.screenshot({path:'artifacts/asteria-redesign-preview.png'});
     await page.locator('#menuBtn').click();
     await page.locator('[data-tab="map"]').click();
     if(!(await page.locator('.world-map-frame').isVisible())) throw new Error('Connected world map did not render');
     await page.screenshot({path:'artifacts/asteria-world-map-preview.png'});
-    // Exercise the new dungeon using a seeded local save, including entry, save persistence and return.
     const vaultPage=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:1,isMobile:true,hasTouch:true});
     const vaultErrors=[];vaultPage.on('pageerror',e=>vaultErrors.push(e.message));
     const vaultSave={version:2,player:{x:15*32,y:25*32,region:3,hp:160,maxHp:160,level:4,xp:0,gold:250,attack:26,defense:3,facing:'down'},flags:{rowan:true,arielle:true,life:true,dreams:true,memory:true},inventory:{potion:3,herb:2,crystal:5,moonleaf:3,ether:2},equipment:{weapon:0,armor:0},upgrades:{weapon:0,armor:0},kills:{forest:3,cave:4,ruin:5},settings:{sound:false,music:false,showHints:false,screenShake:false},playTime:120,checkpoint:{region:3,x:15*32,y:25*32},dungeon:false,dungeonReturn:null};
